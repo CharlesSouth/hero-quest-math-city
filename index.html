@@ -477,6 +477,146 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+
+  /* ---- Explain: the animated "here's how" after a miss ---- */
+  .ex-panel { margin-top: 4px; }
+  .ex-head { font-size: 1rem; font-weight: bold; color: var(--cyan); margin: 0 auto 6px; max-width: 680px; line-height: 1.4; }
+  .ex-stage {
+    min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; background: var(--night); border: 4px solid var(--yellow); border-radius: 16px;
+    padding: 14px 10px 20px; margin: 0 auto 8px; max-width: 720px; overflow: hidden;
+  }
+  .ex-cap { font-size: 1.15rem; font-weight: bold; line-height: 1.45; max-width: 640px; margin: 0 auto 8px; min-height: 2.4em; }
+  .ex-controls { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .ex-step { color: var(--cyan); font-weight: bold; min-width: 40px; }
+  .ex-controls .big-btn:disabled { filter: grayscale(.7); opacity: .5; cursor: default; transform: none; }
+  .ex-wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 2px; max-width: 680px; }
+
+  .ex-it {
+    position: relative; display: inline-block; font-size: 2rem; line-height: 1.25; margin: 0 1px 14px;
+    animation: exPop .3s ease var(--p, 0s) backwards;
+  }
+  .ex-it .coin { font-size: .8rem; }
+  .ex-it.ex-hit { animation: exPop .3s ease var(--p, 0s) backwards, exBump .45s ease var(--d) backwards; }
+  .ex-it.ex-x { animation: exPop .3s ease var(--p, 0s) backwards, exFadeOut .3s ease var(--x) forwards; }
+  .ex-it.ex-x.ex-hit { animation: exPop .3s ease var(--p, 0s) backwards, exBump .45s ease var(--d) backwards, exFadeOut .3s ease var(--x) forwards; }
+  .ex-it.ex-x::after {
+    content: "✖"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #ff4757; font-size: 2.1rem; font-weight: bold; opacity: 0;
+    animation: exShow .2s ease var(--x) forwards;
+  }
+  .ex-it.ex-glow { filter: drop-shadow(0 0 5px #2ed573); }
+  .ex-it.ex-dim { opacity: .55; }
+  .ex-it.ex-empty { opacity: .2; }
+  .ex-badge {
+    position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
+    background: var(--green); color: #fff; font-size: .85rem; font-weight: bold; line-height: 1.3;
+    border-radius: 999px; padding: 0 7px; opacity: 0; animation: exShow .2s ease var(--d) forwards;
+  }
+  .ex-box {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center;
+    border: 3px dashed var(--yellow); border-radius: 12px; padding: 4px 6px 6px; margin: 4px 6px 16px;
+    animation: exPop .35s ease var(--p, 0s) backwards;
+  }
+  .ex-box.glow { border-color: var(--green); box-shadow: 0 0 12px rgba(46,213,115,.6); }
+  .ex-boxin { display: flex; flex-wrap: wrap; justify-content: center; max-width: 220px; }
+  .ex-boxin .ex-it { font-size: 1.6rem; margin-bottom: 2px; }
+  .ex-boxlab { font-size: 1.6rem; }
+  .ex-boxnum {
+    position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%);
+    background: var(--yellow); color: #222; font-weight: bold; font-size: 1.05rem;
+    border-radius: 999px; padding: 0 10px; opacity: 0; animation: exShow .25s ease var(--d) forwards;
+  }
+  .ex-sym { font-size: 2.2rem; font-weight: bold; color: var(--yellow); margin: 0 6px; animation: exPop .3s ease var(--p, 0s) backwards; }
+  .ex-eq {
+    font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: bold; color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--red); animation: exPop .4s ease var(--p) backwards;
+  }
+  .ex-note { font-size: 1.15rem; color: var(--cyan); font-weight: bold; animation: exPop .3s ease var(--p) backwards; }
+  .ex-fade { animation: exPop .35s ease var(--p, 0s) backwards; }
+  .ex-swap { display: inline-grid; }
+  .ex-swap > span { grid-area: 1 / 1; }
+  .ex-sa { animation: exFadeAway .25s ease var(--d) forwards; }
+  .ex-sb { opacity: 0; animation: exShow .3s ease var(--d) forwards; }
+  .ex-tens { color: #e0a800; background: #fff3b0; border-radius: 6px; padding: 0 2px; }
+  .ex-rows { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ex-rows > div { display: flex; }
+  .ex-jumps { display: flex; padding-left: 32px; }
+  .ex-jump { width: 64px; text-align: center; color: #c0392b; font-weight: bold; font-size: 1rem;
+             border-top: 3px solid #c0392b; border-radius: 50% 50% 0 0; padding-top: 2px; }
+
+  /* bar graphs */
+  .bg-cell { position: relative; }
+  .ex-cnum {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: bold; font-size: .95rem; text-shadow: 0 1px 2px #000;
+    opacity: 0; animation: exShow .2s ease var(--d) forwards;
+  }
+  .ex-cnum.on { opacity: 1; animation: none; }
+  .ex-cellpop { animation: exPop .25s ease var(--p) backwards; }
+  .ex-cellglow { animation: exGlowCell .4s ease var(--d) forwards; }
+  .ex-cutline { border-left: 4px dashed #c0392b; }
+  .ex-dimrow { opacity: .3; }
+
+  /* coins */
+  .ex-coins { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .ex-coin { display: inline-flex; flex-direction: column; align-items: center; }
+  .ex-run { font-weight: bold; color: var(--yellow); font-size: 1.05rem; opacity: 0; animation: exShow .2s ease var(--d) forwards; }
+
+  /* shapes */
+  .ex-shape { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; border: 3px solid transparent; }
+  .ex-shape.ok { border-color: var(--green); background: rgba(46,213,115,.12); }
+  .ex-shape.no { border-color: #ff6b81; background: rgba(255,107,129,.08); }
+  .ex-shapecap { font-size: .95rem; font-weight: bold; }
+  .ex-shape.ok .ex-shapecap { color: var(--green); }
+  .ex-shape.no .ex-shapecap { color: #ff8fa3; }
+  .ex-flip { display: inline-block; animation: exFlip 1.1s ease var(--p) backwards; }
+
+  /* clocks */
+  .ex-hand { transform-box: view-box; transform-origin: 50px 50px; transform: rotate(var(--to));
+             animation: exSweep var(--t) ease-in-out var(--d) backwards; }
+  .ex-hand.ex-faded { opacity: .2; }
+  .ex-ring { fill: rgba(255,211,42,.55); stroke: #e0a800; stroke-width: 2; opacity: 0; animation: exShow .3s ease var(--d) forwards; }
+
+  /* AM / PM day strip */
+  .ex-day { width: min(620px, 92vw); }
+  .ex-day-bar {
+    position: relative; display: flex; height: 54px; margin-top: 34px; border-radius: 12px; overflow: visible;
+    background: linear-gradient(90deg, #1b2452 0%, #3a3f8f 17%, #ffb02e 27%, #8fd3ff 40%, #bfe8ff 50%, #8fd3ff 62%, #ff9f43 75%, #3a3f8f 85%, #1b2452 100%);
+    border: 3px solid #fff;
+  }
+  .ex-half {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; font-weight: bold; color: #fff; text-shadow: 0 2px 3px #000;
+    border-radius: 9px; transition: none;
+  }
+  .ex-half.lit { box-shadow: inset 0 0 0 4px var(--yellow); color: var(--yellow); animation: exPop .35s ease backwards; }
+  .ex-half.dark { background: rgba(0,0,0,.55); color: #889; }
+  .ex-day-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: .85rem; font-weight: bold; color: #cde; }
+  .ex-day-labels span { width: 70px; text-align: center; }
+  .ex-day-labels span:first-child { text-align: left; }
+  .ex-day-labels span:last-child { text-align: right; }
+  .ex-mark {
+    position: absolute; top: -36px; left: 0; transform: translateX(-50%); font-size: 2rem;
+    animation: exSlide 1.6s ease-in-out var(--d) forwards;
+  }
+
+  @keyframes exPop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes exBump { 0% { transform: scale(1); } 45% { transform: scale(1.4); } 100% { transform: scale(1); } }
+  @keyframes exShow { to { opacity: 1; } }
+  @keyframes exFadeOut { to { opacity: .45; } }
+  @keyframes exFadeAway { to { opacity: 0; } }
+  @keyframes exGlowCell { to { box-shadow: inset 0 0 0 3px #fff; filter: brightness(1.25); } }
+  @keyframes exFlip { from { transform: perspective(400px) rotateY(180deg); opacity: .3; } to { transform: perspective(400px) rotateY(0); opacity: 1; } }
+  @keyframes exSweep { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+  @keyframes exSlide { from { left: 0; } to { left: var(--x); } }
+  /* with motion turned off, show every explanation in its finished state */
+  @media (prefers-reduced-motion: reduce) {
+    .ex-badge, .ex-boxnum, .ex-sb, .ex-ring, .ex-run, .ex-cnum, .ex-it.ex-x::after { opacity: 1 !important; }
+    .ex-sa { opacity: 0 !important; }
+    .ex-it.ex-x { opacity: .45 !important; }
+    .ex-mark { left: var(--x) !important; }
+  }
 </style>
 </head>
 <body>
@@ -554,6 +694,8 @@
     </div>
     <div id="tut-practice" style="display:none; max-width:760px; margin:0 auto;">
       <p id="tut-progress"></p>
+      <div id="tut-explain" class="ex-panel" style="display:none;"></div>
+      <div id="tut-work">
       <p id="tut-problem" style="font-size:1.2rem; font-weight:bold; min-height:2.4em; line-height:1.5;"></p>
       <div id="tut-display"></div>
       <p id="tut-visual" style="font-size:1.5rem; min-height:1.3em; letter-spacing:2px; line-height:1.5;"></p>
@@ -565,6 +707,7 @@
       </div>
       <div id="tut-check-row" style="display:none;"><button class="check-btn" id="btn-tut-check">✔ CHECK</button></div>
       <p id="tut-feedback" style="font-size:1.15rem; font-weight:bold; min-height:1.5em; margin-top:10px; line-height:1.4;"></p>
+      </div>
       <p id="tut-stars" style="font-size:1.4rem; letter-spacing:3px;"></p>
     </div>
     <div style="margin-top:12px;">
@@ -662,6 +805,7 @@
     </div>
     <div id="battle-panel">
       <p id="battle-msg">A wild Scrap-Bot appeared!</p>
+      <div id="battle-explain" class="ex-panel" style="display:none;"></div>
       <div id="battle-display"></div>
       <p id="battle-visual"></p>
       <p id="battle-equation"></p>
@@ -1147,7 +1291,7 @@ const MathGen = (() => {
     const visual = t.e.repeat(a) + " ➕ " + t.e.repeat(b);
     return { skill: "add", story, visual, picture: visual,
              equation: `${a} + ${b} = ?`, input: "number", answer: a + b,
-             nums: [a, b, a + b],
+             nums: [a, b, a + b], ex: { type: "add", a, b, e: t.e },
              hint: `Start at ${a} and count up ${b} more.`, reveal: `${a} + ${b} = ${a + b}` };
   }
   function sub(max, name, foe) {
@@ -1165,7 +1309,7 @@ const MathGen = (() => {
     for (let i = 0; i < a; i++) visual += i < a - b ? t.e : "✖️";
     return { skill: "sub", story, visual, picture: visual,
              equation: `${a} − ${b} = ?`, input: "number", answer: a - b,
-             nums: [a, b, a - b],
+             nums: [a, b, a - b], ex: { type: "sub", a, b, e: t.e },
              hint: `Start at ${a} and count back ${b}.`, reveal: `${a} − ${b} = ${a - b}` };
   }
   function mult(name) {
@@ -1180,6 +1324,7 @@ const MathGen = (() => {
     const visual = Array.from({length: g}, () => "[" + t.e.repeat(per) + "]").join(" ");
     return { skill: "mult", story, visual, picture: visual,
              equation: `${g} × ${per} = ?`, input: "number", answer: g * per,
+             ex: { type: "mult", g, per, e: t.e },
              hint: `Count by ${per}s, one jump for each group.`, reveal: `${g} × ${per} = ${g * per}` };
   }
   function div(name) {
@@ -1192,6 +1337,7 @@ const MathGen = (() => {
     const visual = Array.from({length: h}, () => "🦸" + "🔷".repeat(per)).join("  ");
     return { skill: "div", story, visual, picture: visual,
              equation: `${total} ÷ ${h} = ?`, input: "number", answer: per,
+             ex: { type: "div", total, h, per },
              hint: `Deal them out one at a time until they're all shared.`, reveal: `${total} ÷ ${h} = ${per}` };
   }
 
@@ -1214,6 +1360,7 @@ const MathGen = (() => {
     return { skill: "rest", story: c.s,
              picture: box(rep(c.a, P)) + rep(c.b, A),
              equation: "", input: "number", answer: A, nums: [T, P, A],
+             ex: { type: "rest", T, P, A, ea: c.a, eb: c.b },
              hint: `${T} is ALL of them. Take away the ${P} you know about to find the rest.`,
              reveal: `${T} − ${P} = ${A}` };
   }
@@ -1232,6 +1379,7 @@ const MathGen = (() => {
     return { skill: "addto", story: c.s,
              picture: box(rep(c.e, S)) + fresh(rep(c.e, A)),
              equation: "", input: "number", answer: A, nums: [S, A, E],
+             ex: { type: "addto", S, E, A, e: c.e },
              hint: `Start at ${S} and count UP to ${E}. How many jumps did you make?`,
              reveal: `${S} + ${A} = ${E}` };
   }
@@ -1249,6 +1397,7 @@ const MathGen = (() => {
     return { skill: "takefrom", story: c.s,
              picture: box(rep(c.e, L)) + gone(c.e, A),
              equation: "", input: "number", answer: A, nums: [S, A, L],
+             ex: { type: "takefrom", S, L, A, e: c.e },
              hint: `Count back from ${S} down to ${L}. How many jumps did you make?`,
              reveal: `${S} − ${A} = ${L}` };
   }
@@ -1267,16 +1416,18 @@ const MathGen = (() => {
     return { skill: "compare", story: c.s,
              picture: `<span class="pic-rows">` + row(rep(c.a, X)) + row(rep(c.b, Y)) + `</span>`,
              equation: "", input: "number", answer: A, nums: [X, Y, A],
+             ex: { type: "compare", X, Y, A, ea: c.a, eb: c.b },
              hint: `Line them up. How many extra does ${X} have compared to ${Y}?`,
              reveal: `${X} − ${Y} = ${A}` };
   }
 
   /* ---------------- build the equation ---------------- */
-  function eqbuild(max, name, foe, tier) {
+  function eqbuild(max, name, foe, tier, kind) {
     const makers = tier >= 2 ? [rest, addto, takefrom, compare, add, sub]
                              : [rest, rest, addto, add, sub];
-    const base = pick(makers)(max, name, foe);
-    return { ...base, skill: "eqbuild", base: base.skill,
+    const byName = { rest, addto, takefrom, compare, add, sub };
+    const base = (byName[kind] || pick(makers))(max, name, foe);
+    return { ...base, skill: "eqbuild", base: base.skill, kind: base.skill,
              equation: "🔧 BUILD THE EQUATION that solves it! (Use the numbers, + or −, and =)",
              prompt: true, input: "equation", answer: null,
              accept: acceptFamily(base.nums),
@@ -1290,7 +1441,7 @@ const MathGen = (() => {
              story: `${a} − ${b} = ?   Build an ADDITION equation that helps you find the answer!`,
              picture: box(rep("🔷", b)) + rep("🔷", c),
              equation: `Think: ${b} + ? = ${a}`, prompt: true,
-             input: "equation", answer: null,
+             input: "equation", answer: null, ex: { type: "related", a, b, c },
              accept: q => isTrue(q) && q.op === "+" && q.z === a &&
                           [q.x, q.y].sort((m, n) => m - n).join(",") === [b, c].sort((m, n) => m - n).join(","),
              hint: `What do you add to ${b} to make ${a}?`,
@@ -1311,6 +1462,7 @@ const MathGen = (() => {
              equation: "👆 Pick the TWO equations that can solve it, then press CHECK!", prompt: true,
              input: "multi", choices: opts,
              answer: opts.map((o, i) => o.ok ? i : -1).filter(i => i >= 0),
+             ex: { type: "pick2", T, P, A, ea: c.a, eb: c.b },
              hint: `The whole group is ${T}. Adding ${T} + ${P} would make MORE than all of them!`,
              reveal: `${P} + ${A} = ${T} and ${T} − ${P} = ${A}` };
   }
@@ -1318,9 +1470,9 @@ const MathGen = (() => {
   /* ---------------- counting by 10s ---------------- */
   const seqHTML = (vals, missIdx) => `<div class="seq-row">${vals.map((v, i) =>
     `<span class="seq-box${i === missIdx ? " miss" : ""}">${i === missIdx ? "?" : v}</span>`).join("")}</div>`;
-  function tens(tier, name, foe) {
+  function tens(tier, name, foe, forced) {
     const kinds = tier >= 2 ? ["fwd", "fwd", "back", "odd", "more", "less"] : ["fwd", "fwd", "fwd", "next"];
-    const kind = pick(kinds);
+    const kind = kinds.includes(forced) ? forced : pick(kinds);
     let vals, miss, story, ans, hint;
     if (kind === "fwd" || kind === "next") {
       const start = 10 * between(0, 6);
@@ -1343,7 +1495,7 @@ const MathGen = (() => {
       hint = `Only the TENS digit changes. The ones digit stays ${d}.`;
     } else {
       const n0 = between(11, 89), up = kind === "more", res = up ? n0 + 10 : n0 - 10;
-      return { skill: "tens",
+      return { skill: "tens", kind, ex: { type: "tens10", n0, up, res },
                story: up ? `What number is 10 MORE than ${n0}?` : `What number is 10 LESS than ${n0}?`,
                display: `<div class="seq-row"><span class="seq-box">${n0}</span><span class="seq-arrow">${up ? "+ 10 ➜" : "− 10 ➜"}</span><span class="seq-box miss">?</span></div>`,
                equation: "", input: "number", answer: res,
@@ -1351,7 +1503,8 @@ const MathGen = (() => {
                reveal: `${n0} ${up ? "+" : "−"} 10 = ${res}` };
     }
     ans = vals[miss];
-    return { skill: "tens", story, display: seqHTML(vals, miss),
+    return { skill: "tens", kind, ex: { type: "tens", vals, miss, back: kind === "back" },
+             story, display: seqHTML(vals, miss),
              equation: "", input: "number", answer: ans, hint, reveal: String(ans) };
   }
 
@@ -1359,8 +1512,9 @@ const MathGen = (() => {
   const lineHTML = (vals, missIdx) => `<div class="nline"><div class="nline-bar"></div><div class="nline-ticks">${
     vals.map((v, i) => `<div class="nt"><div class="nt-mark"></div><div class="nt-lab${i === missIdx ? " miss" : ""}">${i === missIdx ? "?" : v}</div></div>`).join("")
   }</div></div>`;
-  function numline(tier, name) {
-    const kind = pick(tier >= 2 ? ["ones", "ones", "tens", "twos", "fives"] : ["ones", "ones", "tens"]);
+  function numline(tier, name, forced) {
+    const kinds = tier >= 2 ? ["ones", "ones", "tens", "twos", "fives"] : ["ones", "ones", "tens"];
+    const kind = kinds.includes(forced) ? forced : pick(kinds);
     const step = { ones: 1, tens: 10, twos: 2, fives: 5 }[kind];
     const count = 6;
     const maxStart = 100 - step * (count - 1);
@@ -1368,7 +1522,7 @@ const MathGen = (() => {
                 : step * between(0, Math.floor(maxStart / step));
     const vals = Array.from({ length: count }, (_, i) => start + step * i);
     const miss = between(1, count - 1);
-    return { skill: "numline",
+    return { skill: "numline", kind, ex: { type: "numline", vals, miss, step },
              story: pick([`A number fell off ${name}'s number line! What number goes where the ? is?`,
                           `Fix the number line! What number belongs in the yellow box?`]),
              display: lineHTML(vals, miss),
@@ -1404,26 +1558,27 @@ const MathGen = (() => {
     const cats = shuffle(set.cats).slice(0, n);
     return { title: set.title, cats, max };
   }
-  function barread(tier, name) {
+  function barread(tier, name, forced) {
     const n = tier >= 2 ? between(3, 4) : 3;
     const g = makeGraph(tier, n);
     const values = shuffle(Array.from({ length: g.max }, (_, i) => i + 1)).slice(0, n);
     const kinds = tier >= 2 ? ["howmany", "most", "fewest", "more", "more", "total", "total", "all"]
                             : ["howmany", "howmany", "most", "fewest", "more"];
-    const kind = pick(kinds);
+    const kind = kinds.includes(forced) ? forced : pick(kinds);
     const display = graphHTML(g, values, false);
     const lab = i => g.cats[i][0];
-    const base = { skill: "barread", display, equation: "", input: "number" };
+    const base = { skill: "barread", kind, display, equation: "", input: "number" };
+    const ex = extra => ({ type: "barread", kind, g, values, ...extra });
     if (kind === "howmany") {
       const i = rand(n);
-      return { ...base, story: `Look at the bar graph. How many votes did ${lab(i)} get?`,
+      return { ...base, ex: ex({ i }), story: `Look at the bar graph. How many votes did ${lab(i)} get?`,
                answer: values[i], hint: `Find the ${lab(i)} bar. Read the number under where it ends.`,
                reveal: String(values[i]) };
     }
     if (kind === "most" || kind === "fewest") {
       const target = kind === "most" ? Math.max(...values) : Math.min(...values);
       const idx = values.indexOf(target);
-      return { ...base, input: "choice",
+      return { ...base, input: "choice", ex: ex({ i: idx }),
                story: kind === "most" ? `Look at the bar graph. Which one got the MOST votes?`
                                       : `Look at the bar graph. Which one got the FEWEST votes?`,
                choices: g.cats.map(c => ({ html: `${c[1]} ${c[0]}` })), answer: idx,
@@ -1434,7 +1589,7 @@ const MathGen = (() => {
       const [i, j] = shuffle(Array.from({ length: n }, (_, k) => k)).slice(0, 2);
       const hi = values[i] > values[j] ? i : j, lo = hi === i ? j : i;
       const d = values[hi] - values[lo];
-      return { ...base, story: `How many MORE votes are there for ${lab(hi)} than for ${lab(lo)}?`,
+      return { ...base, ex: ex({ i: hi, j: lo }), story: `How many MORE votes are there for ${lab(hi)} than for ${lab(lo)}?`,
                answer: d, nums: [values[hi], values[lo], d],
                hint: `Find both bars. How many extra squares does the ${lab(hi)} bar have?`,
                reveal: `${values[hi]} − ${values[lo]} = ${d}` };
@@ -1442,13 +1597,13 @@ const MathGen = (() => {
     if (kind === "total") {
       const [i, j] = shuffle(Array.from({ length: n }, (_, k) => k)).slice(0, 2);
       const s = values[i] + values[j];
-      return { ...base, story: `How many votes did ${lab(i)} and ${lab(j)} get altogether?`,
+      return { ...base, ex: ex({ i, j }), story: `How many votes did ${lab(i)} and ${lab(j)} get altogether?`,
                answer: s, nums: [values[i], values[j], s],
                hint: `Read both bars, then add them together.`,
                reveal: `${values[i]} + ${values[j]} = ${s}` };
     }
     const all = values.reduce((a, b) => a + b, 0);
-    return { ...base, story: `How many votes are there in ALL? (Add every bar!)`,
+    return { ...base, ex: ex({}), story: `How many votes are there in ALL? (Add every bar!)`,
              answer: all, hint: `Read each bar, then add them all up.`,
              reveal: values.join(" + ") + " = " + all };
   }
@@ -1461,7 +1616,7 @@ const MathGen = (() => {
              story: `${name} asked friends to vote: ${list}. Build the bar graph!`,
              graph: g, display: graphHTML(g, g.cats.map(() => 0), true),
              equation: "👆 Tap a square to fill the bar up to it. Then press CHECK!", prompt: true,
-             input: "graph", answer: values,
+             input: "graph", answer: values, ex: { type: "barbuild", g, values },
              hint: `Fill each bar until it ends at its number.`,
              reveal: g.cats.map((c, i) => `${c[0]} ${values[i]}`).join(", "),
              revealDisplay: graphHTML(g, values, false) };
@@ -1493,8 +1648,9 @@ const MathGen = (() => {
     for (const v of set.slice().sort((a, b) => b - a)) while (total >= v) { out.push(v); total -= v; }
     return out;
   }
-  function money(tier, name, foe) {
-    const kind = pick(["count", "count", "more", "story", "make", "make"]);
+  function money(tier, name, foe, forced) {
+    const kinds = ["count", "count", "more", "buy", "both", "make", "make"];
+    const kind = kinds.includes(forced) ? forced : pick(kinds);
     if (kind === "count") {
       const list = randomCoins(tier);
       const total = sum(list);
@@ -1502,7 +1658,8 @@ const MathGen = (() => {
                  : list.every(v => v === 5) ? `Count by 5s: 5, 10, 15...`
                  : list.every(v => v === 1) ? `Each penny is 1¢. Just count them!`
                  : `Count the dimes by 10s, then count on the pennies by 1s.`;
-      return { skill: "money", story: `${name} found these coins! How many cents (¢) is that?`,
+      return { skill: "money", kind, ex: { type: "coins", list },
+               story: `${name} found these coins! How many cents (¢) is that?`,
                display: `<div>${coinsHTML(list)}</div>`, equation: "", input: "number", answer: total,
                hint, reveal: `${total}¢` };
     }
@@ -1518,26 +1675,29 @@ const MathGen = (() => {
         break;
       }
       const ans = sum(a) > sum(b) ? 0 : 1;
-      return { skill: "money", story: `Which group of coins is worth MORE money?`,
+      return { skill: "money", kind, ex: { type: "coinsmore", a, b, ans },
+               story: `Which group of coins is worth MORE money?`,
                display: `<div class="coin-group"><div class="coin-group-label">Group A</div>${coinsHTML(a)}</div>` +
                         `<div class="coin-group"><div class="coin-group-label">Group B</div>${coinsHTML(b)}</div>`,
                equation: "", input: "choice", choices: [{ html: "🅰 Group A" }, { html: "🅱 Group B" }], answer: ans,
                hint: `Count the cents in each group. More coins doesn't always mean more money!`,
                reveal: `Group ${ans ? "B" : "A"} (${sum(a)}¢ vs ${sum(b)}¢)` };
     }
-    if (kind === "story") {
+    if (kind === "buy" || kind === "both") {
       /* small price stories: numbers to 10 */
-      if (Math.random() < .5) {
+      if (kind === "buy") {
         const has = between(3, 10), cost = between(1, has - 1);
         const item = pick(["a sticker", "a gear", "a toy robot", "a donut", "a battery", "a yo-yo"]);
-        return { skill: "money", story: `${name} has ${has}¢ and buys ${item} for ${cost}¢. How many cents are left?`,
+        return { skill: "money", kind, ex: { type: "sub", a: has, b: cost, e: coin(1), cents: true },
+                 story: `${name} has ${has}¢ and buys ${item} for ${cost}¢. How many cents are left?`,
                  equation: "", input: "number", answer: has - cost, nums: [has, cost, has - cost],
                  picture: coinsHTML(Array(has).fill(1)),
                  hint: `Start at ${has}¢ and count back ${cost}.`, reveal: `${has}¢ − ${cost}¢ = ${has - cost}¢` };
       }
       const x = between(1, 6), y = between(1, 10 - x);
       const [i1, i2] = shuffle(["a sticker", "a gear", "a donut", "a battery", "a yo-yo", "a balloon"]).slice(0, 2);
-      return { skill: "money", story: `${i1[0].toUpperCase() + i1.slice(1)} costs ${x}¢ and ${i2} costs ${y}¢. How many cents for BOTH?`,
+      return { skill: "money", kind, ex: { type: "add", a: x, b: y, e: coin(1), cents: true },
+               story: `${i1[0].toUpperCase() + i1.slice(1)} costs ${x}¢ and ${i2} costs ${y}¢. How many cents for BOTH?`,
                equation: "", input: "number", answer: x + y, nums: [x, y, x + y],
                picture: coinsHTML(Array(x).fill(1)) + " ➕ " + coinsHTML(Array(y).fill(1)),
                hint: `Start at ${Math.max(x, y)} and count on ${Math.min(x, y)} more.`, reveal: `${x}¢ + ${y}¢ = ${x + y}¢` };
@@ -1546,7 +1706,8 @@ const MathGen = (() => {
     const set = [10, 1];
     const target = between(1, tier >= 2 ? 4 : 3) * 10 + between(1, tier >= 2 ? 9 : 5);
     const best = greedy(target, set);
-    return { skill: "money", story: `${foe} wants exactly ${target}¢. Show ${target}¢ with dimes and pennies!`,
+    return { skill: "money", kind, ex: { type: "coinsmake", target, best },
+             story: `${foe} wants exactly ${target}¢. Show ${target}¢ with dimes and pennies!`,
              display: CoinPad.html(set), coinSet: set,
              equation: `👆 Tap coins to put them in the purse (tap a purse coin to take it out), then press CHECK!`, prompt: true,
              input: "coins", answer: target,
@@ -1607,17 +1768,18 @@ const MathGen = (() => {
   }
   const SHAPES = ["circle", "square", "rect"];
   const randShape = (cut, shade) => shapeSVG(pick(SHAPES), cut, shade, rand(3));
-  function fraction(tier, name, foe) {
-    const kind = pick(["which", "which", "equal", "name", "name", "count", "bigger"]);
+  function fraction(tier, name, foe, forced) {
+    const kinds = ["which", "which", "equal", "name", "name", "count", "ate", "bigger"];
+    const kind = kinds.includes(forced) ? forced : pick(kinds);
     if (kind === "which") {
       const halves = Math.random() < .5;
       const right = halves ? "half" : "fourth";
       const opts = shuffle([
-        { html: randShape(right, false), ok: true },
-        { html: randShape(halves ? "unequal2" : "unequal4", false), ok: false },
-        { html: randShape(halves ? "fourth" : "half", false), ok: false },
+        { html: randShape(right, false), ok: true, why: halves ? "2 EQUAL parts ✔" : "4 EQUAL parts ✔" },
+        { html: randShape(halves ? "unequal2" : "unequal4", false), ok: false, why: "parts are NOT the same size ✘" },
+        { html: randShape(halves ? "fourth" : "half", false), ok: false, why: halves ? "4 parts, not 2 ✘" : "2 parts, not 4 ✘" },
       ]);
-      return { skill: "fraction",
+      return { skill: "fraction", kind, ex: { type: "fracwhich", halves, opts },
                story: halves ? `Which shape is cut into HALVES? (2 EQUAL parts)` : `Which shape is cut into FOURTHS? (4 EQUAL parts)`,
                equation: "", input: "choice", choices: opts, answer: opts.findIndex(o => o.ok),
                hint: halves ? `Halves = 2 parts that are exactly the SAME size.` : `Fourths = 4 parts that are exactly the SAME size.`,
@@ -1626,8 +1788,10 @@ const MathGen = (() => {
     if (kind === "equal") {
       const eq = Math.random() < .5;
       const cut = eq ? pick(["half", "fourth"]) : pick(["unequal2", "unequal4"]);
-      return { skill: "fraction", story: `Is this shape cut into EQUAL parts?`,
-               display: `<div class="shape-row">${randShape(cut, false)}</div>`,
+      const shapeHtml = randShape(cut, false);
+      return { skill: "fraction", kind, ex: { type: "fracequal", eq, html: shapeHtml, parts: cut === "half" || cut === "unequal2" ? 2 : 4 },
+               story: `Is this shape cut into EQUAL parts?`,
+               display: `<div class="shape-row">${shapeHtml}</div>`,
                equation: "", input: "choice",
                choices: [{ html: "✔ Yes, the parts are equal" }, { html: "✘ No, they're different sizes" }],
                answer: eq ? 0 : 1,
@@ -1636,26 +1800,30 @@ const MathGen = (() => {
     }
     if (kind === "name") {
       const half = Math.random() < .5;
-      return { skill: "fraction", story: `What is the ORANGE part called?`,
-               display: `<div class="shape-row">${randShape(half ? "half" : "fourth", true)}</div>`,
+      const shapeHtml = randShape(half ? "half" : "fourth", true);
+      return { skill: "fraction", kind, ex: { type: "fracname", half, html: shapeHtml },
+               story: `What is the ORANGE part called?`,
+               display: `<div class="shape-row">${shapeHtml}</div>`,
                equation: "", input: "choice",
                choices: [{ html: "one half" }, { html: "one fourth" }, { html: "the whole" }],
                answer: half ? 0 : 1,
                hint: `Count the equal parts. 2 parts = halves. 4 parts = fourths.`,
                reveal: half ? "one half" : "one fourth" };
     }
-    if (kind === "count") {
+    if (kind === "count" || kind === "ate") {
       const half = Math.random() < .5, n = half ? 2 : 4;
-      if (Math.random() < .5) {
-        return { skill: "fraction",
+      if (kind === "count") {
+        const shapeHtml = randShape(half ? "half" : "fourth", false);
+        return { skill: "fraction", kind, ex: { type: "fraccount", half, ate: false, html: shapeHtml },
                  story: half ? `How many HALVES make the whole shape?` : `How many FOURTHS make the whole shape?`,
-                 display: `<div class="shape-row">${randShape(half ? "half" : "fourth", false)}</div>`,
+                 display: `<div class="shape-row">${shapeHtml}</div>`,
                  equation: "", input: "number", answer: n,
                  hint: `Count the equal parts.`, reveal: String(n) };
       }
-      return { skill: "fraction",
+      const shapeHtml = randShape(half ? "half" : "fourth", true);
+      return { skill: "fraction", kind, ex: { type: "fraccount", half, ate: true, html: shapeHtml },
                story: `${name} ate the orange part. How many equal parts are LEFT?`,
-               display: `<div class="shape-row">${randShape(half ? "half" : "fourth", true)}</div>`,
+               display: `<div class="shape-row">${shapeHtml}</div>`,
                equation: "", input: "number", answer: n - 1,
                hint: `Count the white parts.`, reveal: String(n - 1) };
     }
@@ -1664,7 +1832,7 @@ const MathGen = (() => {
       { html: shapeSVG(shape, "half", true, 0) + "<br>one half", ok: bigger },
       { html: shapeSVG(shape, "fourth", true, 0) + "<br>one fourth", ok: !bigger },
     ]);
-    return { skill: "fraction",
+    return { skill: "fraction", kind, ex: { type: "fracbig", bigger, shape },
              story: bigger ? `Two pizzas are the SAME size. Which piece is BIGGER?` : `Two pizzas are the SAME size. Which piece is SMALLER?`,
              equation: "", input: "choice", choices: opts, answer: opts.findIndex(o => o.ok),
              hint: `The MORE parts you cut, the SMALLER each part gets.`,
@@ -1689,7 +1857,7 @@ const MathGen = (() => {
       if (new Set([keyOf(p), keyOf(fh), keyOf(fv)]).size === 3) break;
     }
     const opts = shuffle([{ html: gridHTML(fh), ok: true }, { html: gridHTML(p), ok: false }, { html: gridHTML(fv), ok: false }]);
-    return { skill: "mirror",
+    return { skill: "mirror", ex: { type: "mirror", p, fh },
              story: `${name} holds this picture up to a MIRROR 🪞. Which one does the mirror show?`,
              display: `<div class="shape-row"><span>${gridHTML(p)}</span><span class="mirror-line"></span><span style="font-size:2.4rem">❓</span></div>`,
              equation: "", input: "choice", choices: opts, answer: opts.findIndex(o => o.ok),
@@ -1716,7 +1884,7 @@ const MathGen = (() => {
     const ten = [[a, b], [a, c], [b, c]].find(([x, y]) => x + y === 10);
     return { skill: "add3", story, visual, picture: visual,
              equation: `${a} + ${b} + ${c} = ?`, input: "number", answer: a + b + c,
-             nums: [a, b, c, a + b + c],
+             nums: [a, b, c, a + b + c], ex: { type: "add3", a, b, c, e: t.e, ten },
              hint: ten ? `Find the two numbers that make 10 (${ten[0]} + ${ten[1]}). Add those first, then add the last one!`
                        : `Add the first two numbers, then add the third one to that.`,
              reveal: `${a} + ${b} + ${c} = ${a + b + c}` };
@@ -1744,40 +1912,94 @@ const MathGen = (() => {
     s += `<circle cx="50" cy="50" r="3.5" fill="#2b1a10"/></svg>`;
     return s;
   }
-  /* the mistakes kids really make: the wrong hour near half past, mixing up the hands,
-     and reading the minute hand's NUMBER as the minutes */
+  /* He's at the most basic level: every time is on the hour (:00) or half past (:30).
+     The mistakes kids really make at this level: the wrong hour near half past,
+     and mixing up o'clock and half past. */
   function timeMistakes(h, m) {
-    const out = [[m >= 30 ? wrap12(h + 1) : wrap12(h - 1), m]];
-    if (m > 0) out.push([m / 5, (h % 12) * 5]);   /* hands swapped */
-    else out.push([12, (h % 12) * 5]);
-    if (m > 0 && m !== 5) out.push([h, m / 5]);   /* "4:03" for 4:15 */
-    out.push([h, (m + 30) % 60], [wrap12(h + 1), m], [wrap12(h - 1), (m + 30) % 60]);
-    return out;
+    return [[m === 30 ? wrap12(h + 1) : wrap12(h - 1), m],
+            [h, m === 30 ? 0 : 30],
+            [m === 30 ? wrap12(h + 1) : h, m === 30 ? 0 : 30],
+            [wrap12(h + 1), m], [wrap12(h - 1), m === 30 ? 0 : 30]];
   }
   function timeChoices(h, m, extra) {
     const seen = new Set([fmtTime(h, m)]), list = [[h, m]];
     for (const [a, b] of (extra || []).concat(timeMistakes(h, m))) {
       const k = fmtTime(a, b);
-      if (list.length >= 4 || seen.has(k) || a < 1 || a > 12 || b < 0 || b > 59) continue;
+      if (list.length >= 4 || seen.has(k) || a < 1 || a > 12 || (b !== 0 && b !== 30)) continue;
       seen.add(k); list.push([a, b]);
     }
     while (list.length < 4) {
-      const a = between(1, 12), b = list[0][1], k = fmtTime(a, b);
+      const a = between(1, 12), b = pick([0, 30]), k = fmtTime(a, b);
       if (!seen.has(k)) { seen.add(k); list.push([a, b]); }
     }
     return shuffle(list.map(([a, b], i) => ({ h: a, m: b, ok: i === 0 })));
   }
-  function clock(tier, name) {
+
+  /* AM / PM: real moments from a kid's day. AM = midnight to noon, PM = noon to midnight. */
+  const DAY = [
+    { say: "Time to wake up!",                     what: "wake up", noun: "Waking up",              e: "⏰", h: 7,  m: 0,  pm: false },
+    { say: "It's breakfast time!",                 what: "eat breakfast", noun: "Breakfast",        e: "🥣", h: 7,  m: 30, pm: false },
+    { say: "Time to go to school!",                what: "go to school", noun: "Going to school",         e: "🎒", h: 8,  m: 0,  pm: false },
+    { say: "It's recess!",                         what: "play at recess", noun: "Recess",       e: "🛝", h: 10, m: 30, pm: false },
+    { say: "It's lunch time!",                     what: "eat lunch",            e: "🥪", h: 12, m: 0,  pm: true },
+    { say: "It's lunch time!",                     what: "eat lunch",            e: "🥪", h: 12, m: 30, pm: true },
+    { say: "School's out! Time to ride the bus home!", what: "ride the bus home", noun: "The bus ride home", e: "🚌", h: 3,  m: 0,  pm: true },
+    { say: "Time to play at the park!",            what: "play at the park", noun: "Playing at the park",     e: "⚽", h: 4,  m: 30, pm: true },
+    { say: "It's dinner time!",                    what: "eat dinner", noun: "Dinner",           e: "🍝", h: 6,  m: 0,  pm: true },
+    { say: "It's bath time!",                      what: "take a bath", noun: "Bath time",          e: "🛁", h: 7,  m: 0,  pm: true },
+    { say: "It's bedtime!",                        what: "go to bed", noun: "Bedtime",            e: "🛏️", h: 8,  m: 0,  pm: true },
+    { say: "Shhh! It's the middle of the night and everyone is fast asleep.", what: "be fast asleep", e: "😴", h: 2, m: 0, pm: false },
+  ];
+  const ap = pm => pm ? "PM" : "AM";
+  const fmtAP = (h, m, pm) => fmtTime(h, m) + " " + ap(pm);
+  const AMPM_HINT = "AM is from midnight to noon: night and MORNING. PM is from noon to midnight: AFTERNOON and EVENING.";
+  function ampm(kind, name) {
+    const act = pick(DAY);
+    const t = fmtTime(act.h, act.m), right = fmtAP(act.h, act.m, act.pm);
+    const ex = { type: "ampm", act };
+    if (kind === "ampmHalf") {
+      const opts = [{ html: `<span class="time-chip">${t} AM</span>`, ok: !act.pm },
+                    { html: `<span class="time-chip">${t} PM</span>`, ok: act.pm }];
+      return { skill: "clock", kind, ex, input: "choice", equation: "",
+               story: `${name} likes to ${act.what} at ${t}. ${act.e} Is that ${t} AM or ${t} PM?`,
+               choices: opts, answer: act.pm ? 1 : 0, hint: AMPM_HINT, reveal: right };
+    }
+    /* the right time, the same time on the other half of the day, and one more */
+    const list = [{ h: act.h, m: act.m, pm: act.pm, ok: true }, { h: act.h, m: act.m, pm: !act.pm, ok: false }];
+    if (kind === "ampmWhat") {   /* the clock face shows the time: one more wrong-hour choice */
+      const [h3, m3] = timeMistakes(act.h, act.m)[0];
+      list.push({ h: h3, m: m3, pm: act.pm, ok: false });
+    } else {                     /* no clock: a time from a different part of the day */
+      const other = pick(DAY.filter(d => d.pm !== act.pm && fmtAP(d.h, d.m, d.pm) !== fmtAP(act.h, act.m, !act.pm)));
+      list.push({ h: other.h, m: other.m, pm: other.pm, ok: false });
+    }
+    const opts = shuffle(list);
+    const choices = opts.map(o => ({ html: `<span class="time-chip">${fmtAP(o.h, o.m, o.pm)}</span>`, ok: o.ok }));
+    if (kind === "ampmWhat") {
+      return { skill: "clock", kind, ex, input: "choice", equation: "",
+               story: `${act.say} ${act.e} What time is it?`,
+               display: clockSVG(act.h, act.m), choices, answer: opts.findIndex(o => o.ok),
+               hint: AMPM_HINT, reveal: right };
+    }
+    return { skill: "clock", kind, ex, input: "choice", equation: "",
+             story: `Which is the BEST time to ${act.what}? ${act.e}`,
+             choices, answer: opts.findIndex(o => o.ok), hint: AMPM_HINT, reveal: right };
+  }
+
+  function clock(tier, name, forced) {
+    const kinds = tier >= 2 ? ["read", "read", "pick", "later", "ampmWhat", "ampmWhat", "ampmWhich", "ampmHalf"]
+                            : ["read", "read", "pick", "ampmWhat", "ampmWhich", "ampmHalf"];
+    const kind = kinds.includes(forced) ? forced : pick(kinds);
+    if (kind.startsWith("ampm")) return ampm(kind, name);
     const h = between(1, 12);
-    const m = tier >= 2 ? pick([0, 30, 15, 45, 5 * between(1, 11), 5 * between(1, 11)]) : pick([0, 30]);
-    const kind = tier >= 2 ? pick(["read", "read", "pick", "later"]) : pick(["read", "read", "pick"]);
-    const hint = "The SHORT red hand tells the HOUR (use the number it just passed). The LONG blue hand tells the MINUTES: count by 5s from the 12!";
+    const m = pick([0, 30]);   /* basic level: o'clock and half past only */
+    const hint = "The SHORT red hand tells the HOUR (use the number it just passed). The LONG blue hand tells the MINUTES: pointing at the 12 is o'clock, pointing at the 6 is half past (30).";
     if (kind === "later") {
       const add = pick([60, 60, 30, 120]);
       const tm = h * 60 + m + add, h2 = wrap12(Math.floor(tm / 60)), m2 = tm % 60;
       const opts = timeChoices(h2, m2, [[h, m], [wrap12(h2 + 1), m2], [h2, (m2 + 30) % 60]]);
       const how = add === 60 ? "1 hour" : add === 120 ? "2 hours" : "30 minutes";
-      return { skill: "clock", input: "choice", equation: "",
+      return { skill: "clock", kind, ex: { type: "clocklater", h, m, add, h2, m2 }, input: "choice", equation: "",
                story: `The clock says ${fmtTime(h, m)}. ${name}'s cloud ride lasts ${how}. What time will it be when it ends?`,
                display: clockSVG(h, m),
                choices: opts.map(o => ({ html: `<span class="time-chip">${fmtTime(o.h, o.m)}</span>`, ok: o.ok })),
@@ -1787,13 +2009,14 @@ const MathGen = (() => {
                reveal: fmtTime(h2, m2) };
     }
     const opts = timeChoices(h, m);
+    const ex = { type: "clock", h, m };
     if (kind === "pick") {
-      return { skill: "clock", input: "choice", equation: "",
+      return { skill: "clock", kind, ex, input: "choice", equation: "",
                story: `Which clock shows ${fmtTime(h, m)}?`, display: `<div class="time-chip big">${fmtTime(h, m)}</div>`,
                choices: opts.map(o => ({ html: clockSVG(o.h, o.m, 92), ok: o.ok })),
                answer: opts.findIndex(o => o.ok), hint, reveal: "the clock showing " + fmtTime(h, m) };
     }
-    return { skill: "clock", input: "choice", equation: "",
+    return { skill: "clock", kind, ex, input: "choice", equation: "",
              story: pick([`What time does the clock show?`, `${name} looks up at the Clock Tower. What time is it?`]),
              display: clockSVG(h, m),
              choices: opts.map(o => ({ html: `<span class="time-chip">${fmtTime(o.h, o.m)}</span>`, ok: o.ok })),
@@ -1802,9 +2025,18 @@ const MathGen = (() => {
 
   /* gen(skillList, tier) — pick a random skill from the list (repeats = more likely).
      An entry like "add:1" uses that tier instead (easy review in later zones). */
-  function gen(skills, tier, name, foe) {
+  function gen(skills, tier, name, foe, kind) {
     const [sk, forced] = pick(skills).split(":");
     if (forced) tier = Number(forced);
+    const p = make(sk, tier, name, foe, kind);
+    p.tier = tier;
+    return p;
+  }
+  /* a brand-new problem of the SAME type (and the same style) as p: used after a miss */
+  function again(p, name, foe) {
+    return gen([p.skill], p.tier || 1, name, foe, p.kind);
+  }
+  function make(sk, tier, name, foe, kind) {
     const max = tier >= 2 ? 20 : 10;
     switch (sk) {
       case "add":      return add(max, name, foe);
@@ -1815,18 +2047,18 @@ const MathGen = (() => {
       case "addto":    return addto(max, name, foe);
       case "takefrom": return takefrom(max, name, foe);
       case "compare":  return compare(max, name, foe);
-      case "eqbuild":  return eqbuild(max, name, foe, tier);
+      case "eqbuild":  return eqbuild(max, name, foe, tier, kind);
       case "related":  return related(max);
       case "pick2":    return pick2(max, name, foe);
-      case "tens":     return tens(tier, name, foe);
-      case "numline":  return numline(tier, name);
-      case "barread":  return barread(tier, name);
+      case "tens":     return tens(tier, name, foe, kind);
+      case "numline":  return numline(tier, name, kind);
+      case "barread":  return barread(tier, name, kind);
       case "barbuild": return barbuild(tier, name);
-      case "money":    return money(tier, name, foe);
-      case "fraction": return fraction(tier, name, foe);
+      case "money":    return money(tier, name, foe, kind);
+      case "fraction": return fraction(tier, name, foe, kind);
       case "mirror":   return mirror(tier, name);
       case "add3":     return add3(max, name, foe);
-      case "clock":    return clock(tier, name);
+      case "clock":    return clock(tier, name, kind);
     }
     return add(max, name, foe);
   }
@@ -1842,16 +2074,9 @@ const MathGen = (() => {
       default:         return String(given).trim() !== "" && Number(given) === p.answer;
     }
   }
-  /* easier block problem: small addition, no picture */
-  function blockProblem(name) {
-    const p = add(5, name, "the enemy");
-    p.story = `Quick, ${name}! Solve to raise your SHIELD!`;
-    p.picture = ""; p.visual = "";
-    return p;
-  }
   const ALL_SKILLS = ["add","sub","mult","div","rest","addto","takefrom","compare","eqbuild",
                       "related","pick2","tens","numline","barread","barbuild","money","fraction","mirror","add3","clock"];
-  return { gen, check, parseEq, blockProblem, graphHTML, seqHTML, lineHTML, shapeSVG, gridHTML, coinsHTML, clockSVG, ALL_SKILLS };
+  return { gen, again, check, parseEq, graphHTML, seqHTML, lineHTML, shapeSVG, gridHTML, coinsHTML, clockSVG, fmtTime, ALL_SKILLS };
 })();
 
 /* ============================ COINPAD ============================ */
@@ -1890,6 +2115,515 @@ const CoinPad = (() => {
     draw();
   }
   return { html, wire };
+})();
+
+/* ============================ EXPLAIN: an animated "here's how" after every miss ============================ */
+/* Explain.play(container, problem, onDone) turns a missed problem into a few short animated
+   frames (pictures popping in, items being counted one by one, things crossed out, hops along
+   a number line, clock hands sweeping, a day strip for AM/PM). He taps ▶ Next to move on;
+   the last button hands control back. Frames come from the problem's `ex` data. */
+const Explain = (() => {
+  let timers = [], ui = null, frames = [], idx = 0, done = null, label = "";
+  const S = t => t.toFixed(2) + "s";
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const plural = (n, one, many) => n === 1 ? one : (many || one + "s");
+
+  /* ---------- picture pieces ---------- */
+  /* one item. o.p: pop-in time, o.d: counted time (bump + badge o.n), o.x: crossed-out time, o.glow, o.dim */
+  function it(html, o = {}) {
+    let cls = "ex-it";
+    let st = `--p:${S(o.p || 0)};`;
+    if (o.d != null) { cls += " ex-hit"; st += `--d:${S(o.d)};`; }
+    if (o.x != null) { cls += " ex-x"; st += `--x:${S(o.x)};`; }
+    if (o.glow) cls += " ex-glow";
+    if (o.dim) cls += " ex-dim";
+    const badge = o.n != null ? `<span class="ex-badge" style="--d:${S(o.d != null ? o.d : (o.p || 0))}">${o.n}</span>` : "";
+    return `<span class="${cls}" style="${st}">${html}${badge}</span>`;
+  }
+  const box = (inner, o = {}) =>
+    `<span class="ex-box${o.glow ? " glow" : ""}" style="--p:${S(o.p || 0)}">${o.label != null ? `<span class="ex-boxlab">${o.label}</span>` : ""}<span class="ex-boxin">${inner}</span>${o.badge != null ? `<span class="ex-boxnum" style="--d:${S(o.bd || 0)}">${o.badge}</span>` : ""}</span>`;
+  const sym = (s, p) => `<span class="ex-sym" style="--p:${S(p || 0)}">${s}</span>`;
+  const eq = (text, p) => `<div class="ex-eq" style="--p:${S(p)}">${text}</div>`;
+  const note = (text, p) => `<div class="ex-note" style="--p:${S(p)}">${text}</div>`;
+  const swap = (a, b, d) => `<span class="ex-swap"><span class="ex-sa" style="--d:${S(d)}">${a}</span><span class="ex-sb" style="--d:${S(d)}">${b}</span></span>`;
+  const wrap = html => `<div class="ex-wrap">${html}</div>`;
+  /* how fast to count: slower for small groups, quicker for big ones */
+  const gap = n => n > 14 ? .28 : n > 8 ? .36 : .5;
+  const bond = (whole, a, b, p) => `<div class="bond ex-fade" style="--p:${S(p || 0)}">
+      <div class="bond-label">WHOLE</div>
+      <div class="bond-c top${whole === "?" ? " miss" : ""}">${whole}</div>
+      <svg width="164" height="30"><line x1="82" y1="0" x2="32" y2="30"/><line x1="82" y1="0" x2="132" y2="30"/></svg>
+      <div class="bond-row"><div class="bond-c${a === "?" ? " miss" : ""}">${a}</div><div class="bond-c${b === "?" ? " miss" : ""}">${b}</div></div>
+      <div class="bond-label">PART &nbsp; + &nbsp; PART</div></div>`;
+  /* a frame: caption, picture, and how long its animation lasts */
+  const F = (cap, html, end, ticks) => ({ cap, html, dur: end + .5, ticks: ticks || [] });
+  const ticksFrom = (t0, n, g) => Array.from({ length: n }, (_, i) => t0 + i * g);
+
+  /* ---------- adding & taking away ---------- */
+  function exAdd(x) {
+    const { a, b, e } = x, sum = a + b, unit = x.cents ? "¢" : "";
+    const g = gap(b);
+    const f1 = F(`Start with ${a}${unit}. Then ${b}${unit} more come${b === 1 ? "s" : ""}!`,
+      wrap(Array.from({ length: a }, (_, i) => it(e, { p: i * .08 })).join("") + sym("➕", a * .08 + .2) +
+           Array.from({ length: b }, (_, i) => it(e, { p: a * .08 + .5 + i * .15, glow: true })).join("")),
+      a * .08 + .5 + b * .15);
+    const t0 = .9;
+    const f2 = F(`COUNT ON! Start at ${a} and count ${b} more: ${Array.from({ length: b }, (_, i) => a + i + 1).join(", ")}!`,
+      wrap(box(Array.from({ length: a }, () => it(e, { dim: true })).join(""), { badge: a, bd: .2 }) +
+           Array.from({ length: b }, (_, i) => it(e, { glow: true, d: t0 + i * g, n: a + i + 1 })).join("")) +
+      eq(`${a}${unit} + ${b}${unit} = ${sum}${unit}`, t0 + b * g + .3),
+      t0 + b * g + .4, ticksFrom(t0, b, g));
+    return [f1, f2];
+  }
+  function exSub(x) {
+    const { a, b, e } = x, left = a - b, unit = x.cents ? "¢" : "";
+    const g = gap(b);
+    const f1 = F(`Start with ${a}${unit}. Now take away ${b}${unit}: cross ${b === 1 ? "it" : "them"} out!`,
+      wrap(Array.from({ length: a }, (_, i) => it(e, { p: i * .07, x: i >= left ? a * .07 + .5 + (a - 1 - i) * g : undefined })).join("")),
+      a * .07 + .5 + b * g, ticksFrom(a * .07 + .5, b, g));
+    const g2 = gap(left), t0 = .5;
+    const f2 = F(`Count what's LEFT: ${left}!`,
+      wrap(Array.from({ length: a }, (_, i) => i < left ? it(e, { d: t0 + i * g2, n: i + 1 }) : it(e, { x: 0, dim: true })).join("")) +
+      eq(`${a}${unit} − ${b}${unit} = ${left}${unit}`, t0 + left * g2 + .3),
+      t0 + left * g2 + .4, ticksFrom(t0, left, g2));
+    return [f1, f2];
+  }
+  function exAdd3(x) {
+    const { a, b, c, e, ten } = x, total = a + b + c;
+    const grp = (n, p, glow) => Array.from({ length: n }, (_, i) => it(e, { p: p + i * .05, glow })).join("");
+    const f1 = F(`Three groups: ${a}, ${b}, and ${c}.`,
+      wrap(box(grp(a, 0), { badge: a, bd: .3 }) + sym("➕", .4) + box(grp(b, .5), { badge: b, bd: .8, p: .5 }) + sym("➕", .9) + box(grp(c, 1), { badge: c, bd: 1.3, p: 1 })), 1.4);
+    let f2;
+    if (ten) {
+      const [m1, m2] = ten, third = total - 10;
+      f2 = F(`BRAIN TRICK: ${m1} and ${m2} make 10! Then add the ${third} that's left: 10 + ${third} = ${total}.`,
+        wrap(box(grp(m1, 0, true) + grp(m2, .3, true), { glow: true, badge: "10", bd: .9 }) + sym("➕", 1.2) + box(grp(third, 1.4), { badge: third, bd: 1.6, p: 1.4 })) +
+        eq(`${a} + ${b} + ${c} = ${total}`, 2.1), 2.2);
+    } else {
+      const ab = a + b;
+      f2 = F(`Add the first two: ${a} + ${b} = ${ab}. Then add ${c} more: ${ab} + ${c} = ${total}.`,
+        wrap(box(grp(a, 0) + grp(b, .2), { badge: ab, bd: .8 }) + sym("➕", 1.1) + box(grp(c, 1.3, true), { badge: c, bd: 1.5, p: 1.3 })) +
+        eq(`${a} + ${b} + ${c} = ${total}`, 2.1), 2.2);
+    }
+    return [f1, f2];
+  }
+
+  /* ---------- story problems ---------- */
+  function exRest(x) {
+    const { T, P, A, ea, eb } = x, g = gap(A), t0 = .9;
+    const f1 = F(`${T} is ALL of them: the WHOLE. ${P} ${P === 1 ? "is" : "are"} one PART. The REST is the part we need to find!`, bond(T, P, "?", 0), .4);
+    const f2 = F(`Here are all ${T}. The ${P} we know about go in the box. Count the REST: ${A}!`,
+      wrap(box(Array.from({ length: P }, (_, i) => it(ea, { p: i * .06, dim: true })).join(""), { badge: P, bd: .5 }) +
+           Array.from({ length: A }, (_, i) => it(eb, { p: P * .06 + .2 + i * .06, glow: true, d: t0 + i * g, n: i + 1 })).join("")) +
+      eq(`${T} − ${P} = ${A}`, t0 + A * g + .3) + note(`(or ${P} + ${A} = ${T})`, t0 + A * g + .7),
+      t0 + A * g + .8, ticksFrom(t0, A, g));
+    return [f1, f2];
+  }
+  function exAddto(x) {
+    const { S, E, A, e } = x, g = gap(A), t0 = .8;
+    const f1 = F(`Start with ${S}. Some more came, and now there are ${E}. How many came?`,
+      wrap(box(Array.from({ length: S }, (_, i) => it(e, { p: i * .06 })).join(""), { badge: S, bd: .5 }) + sym("➕ ❓", .7)), .9);
+    const f2 = F(`Count UP from ${S} to ${E}: ${Array.from({ length: A }, (_, i) => S + i + 1).join(", ")}. That's ${A} new ${plural(A, "one")}!`,
+      wrap(box(Array.from({ length: S }, () => it(e, { dim: true })).join(""), { badge: S }) +
+           Array.from({ length: A }, (_, i) => it(e, { p: t0 + i * g - .2, glow: true, d: t0 + i * g, n: i + 1 })).join("")) +
+      eq(`${S} + ${A} = ${E}`, t0 + A * g + .3), t0 + A * g + .4, ticksFrom(t0, A, g));
+    return [f1, f2];
+  }
+  function exTakefrom(x) {
+    const { S, L, A, e } = x, g = gap(A), t0 = .9;
+    const f1 = F(`Start with ${S}. Some went away, and now there are only ${L} left.`,
+      wrap(Array.from({ length: S }, (_, i) => it(e, { p: i * .06 })).join("")), S * .06 + .3);
+    const f2 = F(`Keep ${L}, and cross out the ones that went away. Count them: ${A} went away!`,
+      wrap(box(Array.from({ length: L }, () => it(e)).join(""), { badge: L, bd: .4 }) +
+           Array.from({ length: A }, (_, i) => it(e, { x: t0 + i * g, d: t0 + i * g, n: i + 1 })).join("")) +
+      eq(`${S} − ${A} = ${L}`, t0 + A * g + .3), t0 + A * g + .4, ticksFrom(t0, A, g));
+    return [f1, f2];
+  }
+  function exCompare(x) {
+    const { X, Y, A, ea, eb } = x, g = gap(A), t0 = 1.2;
+    const rowA = (counted) => Array.from({ length: X }, (_, i) =>
+      i < Y ? it(ea, { p: counted ? 0 : i * .06 }) : it(ea, counted ? { glow: true, d: t0 + (i - Y) * g, n: i - Y + 1 } : { p: i * .06 })).join("");
+    const rowB = (counted) => Array.from({ length: X }, (_, i) =>
+      i < Y ? it(eb, { p: counted ? 0 : .5 + i * .06 }) : `<span class="ex-it ex-empty">⬜</span>`).join("");
+    const f1 = F(`Line them up, one under the other: ${X} on top, ${Y} below.`,
+      `<div class="ex-rows"><div>${rowA(false)}</div><div>${rowB(false)}</div></div>`, .5 + Y * .06 + .3);
+    const f2 = F(`Every one on the bottom has a partner. The EXTRA ones on top have no partner. Count them: ${A}!`,
+      `<div class="ex-rows"><div>${rowA(true)}</div><div>${rowB(true)}</div></div>` + eq(`${X} − ${Y} = ${A}`, t0 + A * g + .3),
+      t0 + A * g + .4, ticksFrom(t0, A, g));
+    return [f1, f2];
+  }
+  function exRelated(x) {
+    const { a, b, c } = x, g = gap(c), t0 = .8;
+    const f1 = F(`${a} − ${b}? Think ADDITION instead: ${b} + what makes ${a}?`, bond(a, b, "?", 0), .4);
+    const f2 = F(`Start with ${b} and count up to ${a}: we need ${c} more. So ${b} + ${c} = ${a}, and that means ${a} − ${b} = ${c}!`,
+      wrap(box(Array.from({ length: b }, () => it("🔷", { dim: true })).join(""), { badge: b, bd: .3 }) +
+           Array.from({ length: c }, (_, i) => it("🔷", { p: t0 + i * g - .2, glow: true, d: t0 + i * g, n: i + 1 })).join("")) +
+      eq(`${b} + ${c} = ${a}`, t0 + c * g + .3), t0 + c * g + .4, ticksFrom(t0, c, g));
+    return [f1, f2];
+  }
+  function exPick2(x) {
+    const { T, P, A } = x;
+    const f1 = F(`${T} is the WHOLE (all of them). ${P} and ${A} are the two PARTS.`, bond(T, P, A, 0), .4);
+    const f2 = F(`Good equations put the parts together (${P} + ${A}) or take a part away from the whole (${T} − ${P}). Adding the WHOLE and a part makes TOO MANY!`,
+      `<div class="eq-list">` +
+        `<div class="ex-fade" style="--p:.2s">${P} + ${A} = ${T} ✔</div>` +
+        `<div class="ex-fade" style="--p:.9s">${T} − ${P} = ${A} ✔</div>` +
+        `<div class="bad ex-fade" style="--p:1.6s">${T} + ${P} = ${T + P} ✘</div></div>`, 1.8);
+    return [f1, f2];
+  }
+
+  /* ---------- equal groups & sharing ---------- */
+  function exMult(x) {
+    const { g, per, e } = x, t0 = .6, step = .8;
+    const boxes = counted => Array.from({ length: g }, (_, k) =>
+      box(Array.from({ length: per }, (_, i) => it(e, { p: counted ? 0 : k * .3 + i * .06 })).join(""),
+          counted ? { badge: per * (k + 1), bd: t0 + k * step, glow: false } : { p: k * .3 })).join("");
+    const f1 = F(`${g} groups, and every group has ${per}.`, wrap(boxes(false)), g * .3 + .3);
+    const f2 = F(`Skip-count by ${per}s, one jump for each group: ${Array.from({ length: g }, (_, k) => per * (k + 1)).join(", ")}!`,
+      wrap(boxes(true)) + eq(`${g} × ${per} = ${g * per}`, t0 + g * step), t0 + g * step + .1, ticksFrom(t0, g, step));
+    return [f1, f2];
+  }
+  function exDiv(x) {
+    const { total, h, per } = x, deal = .38, t0 = .4;
+    const f1 = F(`${total} cubes to share FAIRLY with ${h} friends.`,
+      wrap(Array.from({ length: total }, (_, i) => it("🔷", { p: i * .05 })).join("")), total * .05 + .3);
+    /* deal round-robin: cube k goes to friend k % h */
+    const boxes = Array.from({ length: h }, (_, f) =>
+      box(Array.from({ length: per }, (_, r) => it("🔷", { p: t0 + (r * h + f) * deal })).join(""),
+          { label: "🦸", badge: per, bd: t0 + total * deal + .2 })).join("");
+    const end = t0 + total * deal + .2;
+    const f2 = F(`Deal them out: one for this friend, one for that friend... round and round until they're gone. Each friend gets ${per}!`,
+      wrap(boxes) + eq(`${total} ÷ ${h} = ${per}`, end + .3), end + .4, ticksFrom(t0, total, deal));
+    return [f1, f2];
+  }
+
+  /* ---------- counting by 10s & number lines ---------- */
+  const tensDigit = v => v >= 10 ? `<b class="ex-tens">${Math.floor(v / 10)}</b>${v % 10}` : String(v);
+  function exTens(x) {
+    const { vals, miss, back } = x, step = .7;
+    let row = "";
+    vals.forEach((v, i) => {
+      if (i) row += `<span class="seq-arrow ex-fade" style="--p:${S(i * step - .35)}">${back ? "−10" : "+10"}➜</span>`;
+      const inner = i === miss ? swap("?", tensDigit(v), i * step) : tensDigit(v);
+      row += `<span class="seq-box ex-fade${i === miss ? " miss" : ""}" style="--p:${S(i === miss ? 0 : i * step)}">${inner}</span>`;
+    });
+    const sameOnes = vals[0] % 10;
+    return [F(back ? `Counting BACKWARD by 10s: each number is 10 LESS. Only the TENS digit (yellow) goes down by one!`
+                   : `Counting by 10s: each number is 10 MORE. Only the TENS digit (yellow) goes up by one${sameOnes ? `, and the ones digit stays ${sameOnes}` : ""}!`,
+      `<div class="seq-row">${row}</div>` + eq(`The missing number is ${vals[miss]}!`, vals.length * step), vals.length * step + .1,
+      ticksFrom(0, vals.length, step))];
+  }
+  function exTens10(x) {
+    const { n0, up, res } = x, t = Math.floor(n0 / 10), o = n0 % 10;
+    const f1 = F(`${n0} is ${t} tens and ${o} ones.`,
+      `<div class="seq-row"><span class="seq-box ex-fade" style="--p:0s;font-size:2.4rem">${tensDigit(n0)}</span></div>` +
+      note(`${t} tens 🟨 &nbsp; ${o} ones`, .4), .6);
+    const f2 = F(`10 ${up ? "MORE" : "LESS"}: just ${up ? "add" : "take away"} one ten! The tens digit goes ${up ? "UP" : "DOWN"} by one. The ones digit stays ${o}.`,
+      `<div class="seq-row"><span class="seq-box" style="font-size:2.4rem">${tensDigit(n0)}</span>` +
+      `<span class="seq-arrow ex-fade" style="--p:.5s">${up ? "+ 10 ➜" : "− 10 ➜"}</span>` +
+      `<span class="seq-box miss ex-fade" style="--p:.9s;font-size:2.4rem">${swap("?", tensDigit(res), 1.3)}</span></div>` +
+      eq(`${n0} ${up ? "+" : "−"} 10 = ${res}`, 1.8), 1.9, [1.3]);
+    return [f1, f2];
+  }
+  function exNumline(x) {
+    const { vals, miss, step } = x, hop = .6;
+    const jumps = vals.slice(1).map((_, i) => `<span class="ex-jump ex-fade" style="--p:${S(.3 + i * hop)}">+${step}</span>`).join("");
+    const ticks = vals.map((v, i) => `<div class="nt"><div class="nt-mark"></div><div class="nt-lab${i === miss ? " miss" : ""}">${i === miss ? swap("?", v, .3 + (miss - 1) * hop + .3) : v}</div></div>`).join("");
+    const end = .3 + (vals.length - 1) * hop;
+    return [F(`Every jump on this number line is ${step}. The number before the ? is ${vals[miss - 1]}, so jump ${step} more: ${vals[miss - 1]} + ${step} = ${vals[miss]}!`,
+      `<div class="nline"><div class="ex-jumps">${jumps}</div><div class="nline-bar" style="top:44px"></div><div class="nline-ticks" style="margin-top:22px">${ticks}</div></div>` +
+      eq(`It's ${vals[miss]}!`, end + .2), end + .3, ticksFrom(.3, vals.length - 1, hop))];
+  }
+
+  /* ---------- bar graphs ---------- */
+  const COLORS = ["#ff6b81", "#29b0c9", "#2ed573", "#ffb02e"];
+  /* opt.count: {row: startTime} counts that bar's squares one by one; opt.ends: show each bar's number
+     at its end; opt.extra: {hi, lo, t0} counts only the squares the longer bar has beyond the shorter one;
+     opt.build: rows fill one square at a time; opt.hl: rows to light up */
+  function graph(g, values, opt = {}) {
+    let h = `<div class="bar-graph"><div class="bg-title">${g.title}</div>`;
+    const timesUsed = [];
+    g.cats.forEach((c, r) => {
+      const lit = !opt.hl || opt.hl.includes(r);
+      h += `<div class="bg-row${lit ? "" : " ex-dimrow"}"><div class="bg-label">${c[0]} ${c[1]}</div>`;
+      for (let k = 1; k <= g.max; k++) {
+        const filled = k <= values[r];
+        let inner = "", style = `--fc:${COLORS[r]};`, cls = "bg-cell" + (filled ? " fill" : "");
+        if (filled && opt.build) { cls += " ex-cellpop"; style += `--p:${S(opt.build[r] + (k - 1) * .25)};`; }
+        if (filled && opt.count && opt.count[r] != null) {
+          const d = opt.count[r] + (k - 1) * .3; timesUsed.push(d);
+          inner = `<span class="ex-cnum" style="--d:${S(d)}">${k}</span>`;
+        }
+        if (filled && opt.extra && r === opt.extra.hi && k > values[opt.extra.lo]) {
+          const d = opt.extra.t0 + (k - values[opt.extra.lo] - 1) * .45; timesUsed.push(d);
+          cls += " ex-cellglow"; style += `--d:${S(d)};`;
+          inner = `<span class="ex-cnum" style="--d:${S(d)}">${k - values[opt.extra.lo]}</span>`;
+        }
+        if (opt.extra && r === opt.extra.lo && k === values[r] + 1) cls += " ex-cutline";
+        if (filled && opt.ends && k === values[r] && !inner) inner = `<span class="ex-cnum on">${k}</span>`;
+        h += `<div class="${cls}" style="${style}">${inner}</div>`;
+      }
+      h += `</div>`;
+    });
+    h += `<div class="bg-row bg-axis"><div class="bg-label">0</div>`;
+    for (let k = 1; k <= g.max; k++) h += `<div class="bg-num">${k}</div>`;
+    return { html: h + `</div></div>`, ticks: timesUsed };
+  }
+  function exBarread(x) {
+    const { kind, g, values, i, j } = x, lab = r => g.cats[r][0];
+    if (kind === "howmany") {
+      const gr = graph(g, values, { count: { [i]: .4 }, hl: [i] });
+      return [F(`Find the ${lab(i)} bar. Count its squares all the way to the END: ${values[i]}!`, gr.html, .4 + values[i] * .3 + .2, gr.ticks)];
+    }
+    if (kind === "most" || kind === "fewest") {
+      const gr = graph(g, values, { ends: true, hl: [i] });
+      return [F(kind === "most" ? `The ${lab(i)} bar is the LONGEST, so ${lab(i)} got the MOST votes (${values[i]}).`
+                                : `The ${lab(i)} bar is the SHORTEST, so ${lab(i)} got the FEWEST votes (${values[i]}).`, gr.html, .5)];
+    }
+    if (kind === "more") {
+      const d = values[i] - values[j];
+      const f1 = F(`${lab(i)} has ${values[i]}. ${lab(j)} has ${values[j]}.`, graph(g, values, { ends: true, hl: [i, j] }).html, .5);
+      const gr = graph(g, values, { ends: true, hl: [i, j], extra: { hi: i, lo: j, t0: .5 } });
+      return [f1, F(`Look past where the ${lab(j)} bar stops. Count the EXTRA squares in the ${lab(i)} bar: ${d}!`,
+        gr.html + eq(`${values[i]} − ${values[j]} = ${d}`, .5 + d * .45 + .2), .5 + d * .45 + .3, gr.ticks)];
+    }
+    if (kind === "total") {
+      const gr = graph(g, values, { ends: true, hl: [i, j] });
+      return [F(`Read both bars: ${lab(i)} has ${values[i]} and ${lab(j)} has ${values[j]}. Add them together!`,
+        gr.html + eq(`${values[i]} + ${values[j]} = ${values[i] + values[j]}`, .6), .7)];
+    }
+    const all = values.reduce((s, v) => s + v, 0);
+    return [F(`Read every bar, then add them ALL up.`, graph(g, values, { ends: true }).html +
+      eq(`${values.join(" + ")} = ${all}`, .6), .7)];
+  }
+  function exBarbuild(x) {
+    const { g, values } = x;
+    const starts = []; let t = .3;
+    values.forEach(v => { starts.push(t); t += v * .25 + .4; });
+    const gr = graph(g, values, { build: starts });
+    return [F(`Fill each bar until it reaches its number: ${g.cats.map((c, r) => `${c[0]} ${values[r]}`).join(", ")}.`,
+      gr.html, t, values.flatMap((v, r) => ticksFrom(starts[r], v, .25)))];
+  }
+
+  /* ---------- money ---------- */
+  const coinHTML = v => MathGen.coinsHTML([v]);
+  function coinRun(list, t0, g) {
+    let run = 0;
+    return list.slice().sort((a, b) => b - a).map((v, i) => {
+      run += v;
+      return `<span class="ex-coin ex-fade" style="--p:${S(t0 + i * g)}">${coinHTML(v)}<span class="ex-run" style="--d:${S(t0 + i * g + .15)}">${run}¢</span></span>`;
+    }).join("");
+  }
+  function coinTip(list) {
+    return list.every(v => v === 10) ? "All dimes: count by 10s!"
+         : list.every(v => v === 5) ? "All nickels: count by 5s!"
+         : list.every(v => v === 1) ? "All pennies: count by 1s!"
+         : "Count the dimes by 10s first, then count on the pennies by 1s!";
+  }
+  function exCoins(x) {
+    const { list } = x, g = .6, total = list.reduce((s, v) => s + v, 0);
+    return [F(`${coinTip(list)} The number under each coin is the total so far.`,
+      `<div class="ex-coins">${coinRun(list, .3, g)}</div>` + eq(`${total}¢ in all!`, .3 + list.length * g + .2),
+      .3 + list.length * g + .3, ticksFrom(.45, list.length, g))];
+  }
+  function exCoinsmore(x) {
+    const { a, b, ans } = x, g = .5;
+    const sa = a.reduce((s, v) => s + v, 0), sb = b.reduce((s, v) => s + v, 0);
+    const tB = .3 + a.length * g + .5, end = tB + b.length * g + .2;
+    return [F(`Count each group. Group A is ${sa}¢. Group B is ${sb}¢. ${Math.max(sa, sb)}¢ is more, so Group ${ans ? "B" : "A"} wins! (More coins doesn't always mean more money!)`,
+      `<div class="coin-group"><div class="coin-group-label">Group A</div><div class="ex-coins">${coinRun(a, .3, g)}</div></div>` +
+      `<div class="coin-group"><div class="coin-group-label">Group B</div><div class="ex-coins">${coinRun(b, tB, g)}</div></div>` +
+      eq(`${sa}¢ ${sa > sb ? ">" : "<"} ${sb}¢`, end), end + .1, ticksFrom(.45, a.length, g).concat(ticksFrom(tB + .15, b.length, g)))];
+  }
+  function exCoinsmake(x) {
+    const { target, best } = x, t = Math.floor(target / 10), o = target % 10, g = .5;
+    const f1 = F(`${target}¢ is ${t} tens and ${o} ones. Each TEN is a dime. Each ONE is a penny.`,
+      `<div class="seq-row"><span class="seq-box ex-fade" style="--p:0s;font-size:2.4rem">${tensDigit(target)}</span></div>` +
+      note(`${t} ${plural(t, "dime")} 🟨 &nbsp; ${o} ${plural(o, "penny", "pennies")}`, .4), .6);
+    const f2 = F(`Put in ${t} ${plural(t, "dime")} and ${o} ${plural(o, "penny", "pennies")}: watch the total grow to ${target}¢!`,
+      `<div class="ex-coins">${coinRun(best, .3, g)}</div>` + eq(`${target}¢`, .3 + best.length * g + .2),
+      .3 + best.length * g + .3, ticksFrom(.45, best.length, g));
+    return [f1, f2];
+  }
+
+  /* ---------- halves, fourths & mirrors ---------- */
+  const shapeBox = (html, cap, p, ok) =>
+    `<span class="ex-shape ex-fade${ok === true ? " ok" : ok === false ? " no" : ""}" style="--p:${S(p)}">${html}${cap ? `<span class="ex-shapecap">${cap}</span>` : ""}</span>`;
+  function exFracwhich(x) {
+    const { halves, opts } = x;
+    return [F(halves ? "HALVES means 2 parts that are exactly the SAME size. Let's check each shape!"
+                     : "FOURTHS means 4 parts that are exactly the SAME size. Let's check each shape!",
+      `<div class="shape-row">${opts.map((o, i) => shapeBox(o.html, o.why, .3 + i * .9, o.ok)).join("")}</div>`, .3 + opts.length * .9)];
+  }
+  function exFracequal(x) {
+    const { eq: isEq, html, parts } = x;
+    return [F(isEq ? `All ${parts} parts are exactly the same size, so YES, they're equal parts!`
+                   : `Look closely: some parts are BIGGER than others. Equal parts must all be the SAME size, so NO!`,
+      `<div class="shape-row">${shapeBox(html, isEq ? "same size ✔" : "different sizes ✘", .2, isEq)}</div>`, .5)];
+  }
+  function exFracname(x) {
+    const { half, html } = x;
+    return [F(half ? `Count the equal parts: 1, 2. Two equal parts are HALVES, so the orange part is ONE HALF.`
+                   : `Count the equal parts: 1, 2, 3, 4. Four equal parts are FOURTHS, so the orange part is ONE FOURTH.`,
+      `<div class="shape-row">${shapeBox(html, "", .2)}<span>${Array.from({ length: half ? 2 : 4 }, (_, i) => it(`<b>${i + 1}</b>`, { p: .6 + i * .5 })).join(" ")}</span></div>` +
+      eq(half ? "one half" : "one fourth", .6 + (half ? 2 : 4) * .5), .7 + (half ? 2 : 4) * .5, ticksFrom(.6, half ? 2 : 4, .5))];
+  }
+  function exFraccount(x) {
+    const { half, ate, html } = x, n = half ? 2 : 4;
+    return [F(ate ? `The shape has ${n} equal parts. The orange one got eaten, so ${n} − 1 = ${n - 1} parts are left!`
+                  : `${half ? "HALVES" : "FOURTHS"} means ${n} equal parts. Count them: ${Array.from({ length: n }, (_, i) => i + 1).join(", ")}!`,
+      `<div class="shape-row">${shapeBox(html, "", .2)}<span>${Array.from({ length: n }, (_, i) => it(`<b>${i + 1}</b>`, { p: .6 + i * .5 })).join(" ")}</span></div>` +
+      eq(ate ? `${n} − 1 = ${n - 1}` : String(n), .6 + n * .5), .7 + n * .5, ticksFrom(.6, n, .5))];
+  }
+  function exFracbig(x) {
+    const { bigger, shape } = x;
+    return [F(`Same-size pizzas! Cut into 2 parts, each piece is BIG. Cut into 4 parts, each piece is SMALLER. So one ${bigger ? "half" : "fourth"} is ${bigger ? "BIGGER" : "SMALLER"}!`,
+      `<div class="shape-row">${shapeBox(MathGen.shapeSVG(shape, "half", true, 0), "one half: 2 parts", .2, bigger)}` +
+      `<span class="ex-sym" style="--p:.8s">&gt;</span>${shapeBox(MathGen.shapeSVG(shape, "fourth", true, 0), "one fourth: 4 parts", 1.1, !bigger)}</div>`, 1.4)];
+  }
+  function exMirror(x) {
+    return [F(`A mirror flips the picture LEFT ↔ RIGHT. Squares on the left side move to the right side. The top stays on top!`,
+      `<div class="shape-row"><span>${MathGen.gridHTML(x.p)}</span><span class="mirror-line"></span><span class="ex-flip" style="--p:.6s">${MathGen.gridHTML(x.fh)}</span></div>`, 1.8)];
+  }
+
+  /* ---------- clocks ---------- */
+  const PT = (r, deg) => [50 + r * Math.sin(deg * Math.PI / 180), 50 - r * Math.cos(deg * Math.PI / 180)].map(v => +v.toFixed(1));
+  /* a clock whose hands can sweep. o.hour/o.min: [fromDeg, toDeg, delay, seconds]; rings: [[number, delay]]; o.fadeMin */
+  function clockFace(o) {
+    let s = `<svg class="clock ex-clock" width="170" height="170" viewBox="0 0 100 100">` +
+            `<circle cx="50" cy="50" r="47" fill="#fffdf0" stroke="#2b1a10" stroke-width="4"/>`;
+    for (let i = 0; i < 60; i++) {
+      const big = i % 5 === 0, [x1, y1] = PT(big ? 39 : 41.5, i * 6), [x2, y2] = PT(44, i * 6);
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2b1a10" stroke-width="${big ? 2 : .8}"/>`;
+    }
+    for (const [n, d] of (o.rings || [])) {
+      const [x, y] = PT(31, n * 30);
+      s += `<circle class="ex-ring" cx="${x}" cy="${y}" r="8.5" style="--d:${S(d)}"/>`;
+    }
+    for (let n = 1; n <= 12; n++) {
+      const [x, y] = PT(31, n * 30);
+      s += `<text x="${x}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="bold" font-family="sans-serif" fill="#2b1a10">${n}</text>`;
+    }
+    const hand = (len, w, color, [a0, a1, d, t], extra) =>
+      `<g class="ex-hand${extra || ""}" style="--from:${a0}deg;--to:${a1}deg;--d:${S(d)};--t:${S(t)}"><line x1="50" y1="50" x2="50" y2="${50 - len}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/></g>`;
+    s += hand(36, 3.5, "#2c6de8", o.min, o.fadeMin ? " ex-faded" : "");
+    s += hand(21, 6, "#e8453c", o.hour);
+    return s + `<circle cx="50" cy="50" r="3.5" fill="#2b1a10"/></svg>`;
+  }
+  const hourDeg = (h, m) => ((h % 12) + m / 60) * 30;
+  const chip = (t, p) => `<span class="time-chip big ex-fade" style="--p:${S(p)}">${t}</span>`;
+  function exClock(x) {
+    const { h, m } = x, t = MathGen.fmtTime(h, m), next = h % 12 + 1;
+    const still = deg => [deg, deg, 0, .01];
+    const f1 = F(m === 0 ? `First the SHORT red hand: it points right at the ${h}. So the hour is ${h}.`
+                         : `First the SHORT red hand: it's halfway between ${h} and ${next}. Use the number it just PASSED: the hour is ${h}.`,
+      `<div class="shape-row">${clockFace({ hour: still(hourDeg(h, m)), min: still(m * 6), fadeMin: true, rings: [[h, .3]] })}</div>`, .8);
+    const f2 = m === 0
+      ? F(`Now the LONG blue hand: it points straight up at the 12. That means O'CLOCK! So it's ${t}.`,
+          `<div class="shape-row">${clockFace({ hour: still(hourDeg(h, 0)), min: [0, 0, 0, .01], rings: [[12, .3]] })}${chip(t, 1)}</div>`, 1.2)
+      : F(`Now the LONG blue hand: watch it go from the 12 halfway around to the 6. That's 30 minutes, HALF PAST! So it's ${t}.`,
+          `<div class="shape-row">${clockFace({ hour: [hourDeg(h, 0), hourDeg(h, 30), .3, 2.4], min: [0, 180, .3, 2.4], rings: [[6, 2.7]] })}` +
+          `<div class="seq-row" style="flex-direction:column;gap:4px">${[5, 10, 15, 20, 25, 30].map((v, i) => `<span class="seq-box ex-fade" style="--p:${S(.3 + (i + 1) * .4)};font-size:1.1rem;min-width:44px">${v}</span>`).join("")}</div>` +
+          chip(t, 3) + `</div>`, 3.2, ticksFrom(.7, 6, .4));
+    return [f1, f2];
+  }
+  function exClocklater(x) {
+    const { h, m, add, h2, m2 } = x, t0 = MathGen.fmtTime(h, m), t1 = MathGen.fmtTime(h2, m2);
+    const how = add === 60 ? "1 hour" : add === 120 ? "2 hours" : "30 minutes";
+    const span = add / 30 * 1.4;
+    return [F(add === 30 ? `30 minutes: the LONG hand goes HALFWAY around the clock. ${t0} ➜ ${t1}!`
+                         : `${how}: the LONG hand goes all the way around ${add === 120 ? "TWICE" : "ONCE"}, and the SHORT hand moves to the next number${add === 120 ? " two times" : ""}. ${t0} ➜ ${t1}!`,
+      `<div class="shape-row">${chip(t0, 0)}${clockFace({ hour: [hourDeg(h, m), hourDeg(h, m) + add / 2, .5, span], min: [m * 6, m * 6 + add * 6, .5, span] })}${chip(t1, .6 + span)}</div>`,
+      .7 + span)];
+  }
+  /* AM/PM: a day strip from midnight to midnight, with the activity sliding to its spot */
+  function dayStrip(o) {
+    const pct = ((o.act.h % 12 + (o.act.pm ? 12 : 0)) + o.act.m / 60) / 24 * 100;
+    return `<div class="ex-day">
+      <div class="ex-day-bar">
+        <div class="ex-half${o.lit === "am" ? " lit" : o.lit === "pm" ? " dark" : ""}">AM</div>
+        <div class="ex-half${o.lit === "pm" ? " lit" : o.lit === "am" ? " dark" : ""}">PM</div>
+        ${o.mark ? `<span class="ex-mark" style="--x:${pct.toFixed(1)}%;--d:${S(o.mark)}">${o.act.e}</span>` : ""}
+      </div>
+      <div class="ex-day-labels"><span>12 AM<br>🌙 midnight</span><span>6 AM<br>🌅</span><span>12 PM<br>☀️ noon</span><span>6 PM<br>🌇</span><span>12 AM<br>🌙 midnight</span></div>
+    </div>`;
+  }
+  function exAmpm(x) {
+    const { act } = x, t = MathGen.fmtTime(act.h, act.m) + " " + (act.pm ? "PM" : "AM");
+    const why = act.h === 12 ? "12 o'clock in the middle of the day is NOON, and noon starts the PM half. So lunch is PM!"
+              : act.pm ? `${act.noun} happens in the ${act.h >= 6 && act.h < 12 ? "evening" : "afternoon"}, after noon. That's PM!`
+              : act.h < 5 ? "The middle of the night comes after midnight and before morning. That's AM!"
+              : `${act.noun} happens in the morning, before noon. That's AM!`;
+    return [
+      F("A day has two halves. AM is from MIDNIGHT to NOON: the night and the MORNING. 🌅", dayStrip({ act, lit: "am" }), .3),
+      F("PM is from NOON to MIDNIGHT: the AFTERNOON and the EVENING. 🌇", dayStrip({ act, lit: "pm" }), .3),
+      F(why, dayStrip({ act, lit: act.pm ? "pm" : "am", mark: .3 }) + eq(`${act.e} ${t}`, 2), 2.1),
+    ];
+  }
+
+  /* ---------- the recipe book ---------- */
+  const RECIPES = {
+    add: exAdd, sub: exSub, add3: exAdd3, rest: exRest, addto: exAddto, takefrom: exTakefrom,
+    compare: exCompare, related: exRelated, pick2: exPick2, mult: exMult, div: exDiv,
+    tens: exTens, tens10: exTens10, numline: exNumline, barread: exBarread, barbuild: exBarbuild,
+    coins: exCoins, coinsmore: exCoinsmore, coinsmake: exCoinsmake,
+    fracwhich: exFracwhich, fracequal: exFracequal, fracname: exFracname, fraccount: exFraccount, fracbig: exFracbig,
+    mirror: exMirror, clock: exClock, clocklater: exClocklater, ampm: exAmpm,
+  };
+  function build(p) {
+    let out = null;
+    try { if (p.ex && RECIPES[p.ex.type]) out = RECIPES[p.ex.type](p.ex); } catch (e) { out = null; }
+    if (!out || !out.length) {   /* anything without a recipe: the answer and the tip */
+      out = [F(`💡 ${p.hint || "Let's look at it together."}`, eq(`The answer: ${p.reveal}`, .2), .4)];
+    }
+    if (p.skill === "eqbuild") {
+      const last = out[out.length - 1];
+      last.cap += `  So one equation that works is ${p.reveal}.`;
+    }
+    return out;
+  }
+
+  /* ---------- player ---------- */
+  function show() {
+    clear();
+    const f = frames[idx];
+    ui.stage.innerHTML = f.html;   /* generator-made markup only */
+    ui.cap.textContent = f.cap;
+    ui.step.textContent = frames.length > 1 ? `${idx + 1} / ${frames.length}` : "";
+    const last = idx === frames.length - 1;
+    ui.next.textContent = last ? label : "▶ Next";
+    ui.next.disabled = true;
+    ui.replay.disabled = true;
+    timers.push(setTimeout(() => { ui.next.disabled = false; ui.replay.disabled = false; }, Math.min(f.dur, 6) * 1000));
+    for (const t of f.ticks) timers.push(setTimeout(() => Sound.play("click"), t * 1000));
+  }
+  /* container: an element to draw into. doneLabel: text for the last button. */
+  function play(container, p, onDone, doneLabel) {
+    clear();
+    frames = build(p); idx = 0; done = onDone; label = doneLabel || "⚔️ Try another one!";
+    container.innerHTML =
+      `<div class="ex-head"></div>` +
+      `<div class="ex-stage"></div><p class="ex-cap"></p>` +
+      `<div class="ex-controls"><span class="ex-step"></span>` +
+      `<button class="big-btn small ex-replay">🔁 Watch again</button>` +
+      `<button class="big-btn small green ex-next">▶ Next</button></div>`;
+    container.querySelector(".ex-head").textContent = "📖 " + (p.story || "");
+    ui = { stage: container.querySelector(".ex-stage"), cap: container.querySelector(".ex-cap"),
+           step: container.querySelector(".ex-step"),
+           next: container.querySelector(".ex-next"), replay: container.querySelector(".ex-replay") };
+    ui.replay.onclick = () => { Sound.play("click"); show(); };
+    ui.next.onclick = () => {
+      if (ui.next.disabled) return;
+      Sound.play("click");
+      if (idx < frames.length - 1) { idx++; show(); return; }
+      clear();
+      const cb = done; done = null;
+      if (cb) cb();
+    };
+    show();
+  }
+  function stop() { clear(); done = null; }
+  return { play, stop, build };
 })();
 
 /* ============================ PUZZLES ============================ */
@@ -5542,7 +6276,8 @@ const Battle = (() => {
   const B = {
     enemy: null, spr: null, zone: "city",
     enemyHp: 0, enemyMax: 0,
-    phase: "intro",           /* intro | attack | block | won | lost */
+    phase: "intro",           /* intro | attack | explain | won | lost */
+    retry: null,              /* after a miss, the next problem is this same type */
     problem: null, input: "", sel: [], graphVals: [],
     lensUsed: false, hasPic: false,
     anim: { heroX: 0, enemyX: 0, heroFlash: 0, enemyFlash: 0, zap: 0, shield: 0,
@@ -5618,6 +6353,10 @@ const Battle = (() => {
   /* ---------- flow ---------- */
   function start(enemy, fromScreenKey) {
     later.forEach(clearTimeout); later.length = 0;
+    Explain.stop();
+    B.retry = null;
+    $("battle-explain").style.display = "none";
+    $("battle-explain").innerHTML = "";
     Overworld.releaseKeys();
     B.enemy = enemy;
     B.spr = ENEMY_SPRITES[enemy.type];
@@ -5657,11 +6396,16 @@ const Battle = (() => {
               : `A wild ${B.name} appeared!`;
     if (B.team) intro += `  🤝 ${B.friend} is here to help!`;
     let delay = 1600;
+    if (g.hints && !g.hints.missRule) {   /* one-time explanation of how misses work now */
+      g.hints.missRule = true;
+      intro += `  NEW RULE: a wrong answer costs a ❤️. But then you'll WATCH how to solve it, and try one just like it!`;
+      delay = Math.max(delay, 5000);
+    }
     if (g.hints && !g.hints.lens) {   /* one-time explanation of the new rules */
       g.hints.lens = true;
       intro += `  NEW: Pictures are hidden now! You have ${g.lenses} 🔍 Picture Lenses for the WHOLE game ` +
                `(Rita sells more). Solve WITHOUT a lens to earn a 🧠 BRAIN BONUS 🔩!`;
-      delay = 6000;
+      delay = Math.max(delay, 6000) + (g.hints.missRule && intro.includes("NEW RULE") ? 2500 : 0);
     }
     say(intro);
     B.locked = true; setPadEnabled(false);
@@ -5688,16 +6432,16 @@ const Battle = (() => {
     B.phase = "attack";
     const g = Main.getGame();
     const zc = ZONES[B.zone];
+    $("btn-run").style.display = B.enemy.boss ? "none" : "";
+    if (B.retry) {   /* he just missed one: give him another of the SAME kind, with new numbers */
+      B.problem = MathGen.again(B.retry, g.name, B.name);
+      B.retry = null;
+      showProblem("Your turn! One just like it:");
+      return;
+    }
     const skills = (zc.skills || ["add","sub"]).concat(B.enemy.champion ? CHAMPION_EXTRA : []);
     B.problem = MathGen.gen(skills, B.enemy.champion ? 2 : (zc.tier || 1), g.name, B.name);
     showProblem("Solve to FIRE YOUR ZAP! ⚡");
-  }
-  function askBlock() {
-    B.phase = "block";
-    B.problem = MathGen.blockProblem(Main.getGame().name);
-    B.anim.windup = 60;
-    showProblem("");
-    say(`${B.name} is charging up! Solve to BLOCK! 🛡️`);
   }
 
   function showProblem(prefix) {
@@ -5896,31 +6640,71 @@ const Battle = (() => {
       given = B.coins.slice();
     }
     B.locked = true; setPadEnabled(false);
-    if (MathGen.check(p, given)) {
-      if (B.phase === "attack") heroHits();
-      else blockSucceeds();
+    if (MathGen.check(p, given)) heroHits();
+    else missed(p);
+  }
+
+  /* A miss: the enemy bonks him right away (one heart), unless Sky Dodge or tough plating saves it.
+     Then the animated explanation plays, and the next problem is the same type. */
+  function missed(p) {
+    Sound.play("wrong");
+    showCorrect();
+    $("battle-powers").innerHTML = "";
+    $("btn-run").style.display = "none";
+    const teamZap = p.skill === "teamzap";
+    let msg;
+    if (B.dodgeArmed) {
+      B.dodgeArmed = false;
+      Sound.play("block");
+      B.anim.shield = 40;
+      msg = `🕊️ WHOOSH! You flew right over the ${B.name}'s bonk. No heart lost! (It was ${p.reveal}.)`;
+    } else if (platingSaves()) {
+      msg = `🛡️ CLANG! Your tough plating bounced the bonk off. No heart lost! (It was ${p.reveal}.)`;
     } else {
-      Sound.play("wrong");
-      if (B.phase === "attack" && p.skill === "teamzap") {
-        showCorrect();
-        say(`The Team Zap fizzled! (The answer was ${p.reveal}.)  💡 ${p.hint}  Your turn again!`);
-        wait(askAttack, 4200);
-      } else if (B.phase === "attack") {
-        showCorrect();
-        if (B.dodgeArmed) {
-          B.dodgeArmed = false;
-          Sound.play("block");
-          B.anim.shield = 40;
-          say(`🕊️ WHOOSH! You flew right over the attack! (It was ${p.reveal}.) Here's a new one!`);
-          wait(askAttack, 2600);
-        } else {
-          say(`Not quite! It was ${p.reveal}.  💡 ${p.hint}`);
-          wait(askBlock, 4200);
-        }
-      } else {
-        blockFails();
-      }
+      bonk();
+      msg = `Oops! It was ${p.reveal}. The ${B.name} bonked you: −1 ❤️`;
     }
+    say(msg);
+    B.retry = teamZap ? null : p;
+    B.phase = "explain";
+    wait(() => explain(p), 2000);
+  }
+  function platingSaves() {
+    const g = Main.getGame();
+    const plating = (g.upgrades && g.upgrades.plating) || 0;
+    if (plating > 0 && Math.random() < plating * 0.3) {
+      Sound.play("block");
+      B.anim.shield = 40;
+      return true;
+    }
+    return false;
+  }
+  function bonk() {
+    Sound.play("hurt");
+    B.anim.heroFlash = 22;
+    $("battle-wrap").classList.remove("shake");
+    void $("battle-wrap").offsetWidth;
+    $("battle-wrap").classList.add("shake");
+    const g = Main.getGame();
+    g.hearts = Math.max(0, g.hearts - 1);
+    Main.refreshHud();
+    updateBars();
+  }
+  /* play the "here's how" animation, then carry on (or zoom home if the hearts ran out) */
+  function explain(p) {
+    const g = Main.getGame();
+    const out = g.hearts <= 0;
+    clearProblemArea();
+    $("battle-input-row").style.display = "none";
+    say(out ? `Your suit is out of hearts, but let's learn this one first!` : `Watch how it works, ${g.name}!`);
+    const panel = $("battle-explain");
+    panel.style.display = "";
+    Explain.play(panel, p, () => {
+      panel.style.display = "none";
+      panel.innerHTML = "";
+      if (out) { say("Your suit needs a recharge..."); wait(lose, 1200); }
+      else askAttack();
+    }, out ? "🔋 Go recharge" : "⚔️ Try one just like it!");
   }
   /* after a miss, show the right answer on screen so he can learn from it */
   function showCorrect() {
@@ -5970,44 +6754,6 @@ const Battle = (() => {
                    : crit ? `⚡ SUPER ZAP! Double damage! The ${B.name} spins around!`
                 : `DIRECT HIT! The ${B.name} wobbles!`) + bonus);
       wait(askAttack, bonus ? 2000 : 1500);
-    }
-  }
-
-  function blockSucceeds() {
-    Sound.play("block");
-    B.anim.shield = 40; B.anim.windup = 0;
-    clearProblemArea();
-    say(`SHIELD UP! 🛡️ You blocked the attack! Nice thinking!`);
-    wait(askAttack, 1600);
-  }
-
-  function blockFails() {
-    const gp = Main.getGame();
-    const plating = (gp.upgrades && gp.upgrades.plating) || 0;
-    if (plating > 0 && Math.random() < plating * 0.3) {
-      Sound.play("block");
-      B.anim.shield = 40; B.anim.windup = 0;
-      clearProblemArea();
-      say("🛡️ CLANG! Your tough plating bounced the bonk right off!");
-      wait(askAttack, 1600);
-      return;
-    }
-    Sound.play("hurt");
-    B.anim.heroFlash = 22; B.anim.windup = 0;
-    $("battle-wrap").classList.remove("shake");
-    void $("battle-wrap").offsetWidth;
-    $("battle-wrap").classList.add("shake");
-    const g = Main.getGame();
-    g.hearts--;
-    Main.refreshHud();
-    updateBars();
-    clearProblemArea();
-    if (g.hearts <= 0) {
-      say("Your suit needs a recharge...");
-      wait(lose, 1200);
-    } else {
-      say(`Bonk! The ${B.name} tagged you. Shake it off — your turn!`);
-      wait(askAttack, 1700);
     }
   }
 
@@ -6128,8 +6874,20 @@ const Battle = (() => {
       $("btn-run").style.display = "none";
       wait(() => Main.returnToWorld(), 900);
     } else {
-      say(`Oh no — the ${B.name} cut you off! It's charging up!`);
-      wait(askBlock, 1300);   /* Vanish (Invisibility) never fails — that's its superpower! */
+      /* Vanish (Invisibility) never fails — that's its superpower! */
+      if (platingSaves()) {
+        say(`Oh no — the ${B.name} cut you off! 🛡️ CLANG! Your plating bounced its bonk off.`);
+        wait(askAttack, 1800);
+      } else {
+        bonk();
+        if (Main.getGame().hearts <= 0) {
+          say(`Oh no — the ${B.name} cut you off and bonked you! Your suit needs a recharge...`);
+          wait(lose, 1800);
+        } else {
+          say(`Oh no — the ${B.name} cut you off and bonked you! −1 ❤️  Back to the battle!`);
+          wait(askAttack, 1800);
+        }
+      }
     }
   }
 
@@ -6231,15 +6989,6 @@ const Battle = (() => {
     ctx.beginPath(); ctx.ellipse(HERO_POS.x + 54, HERO_POS.y + 152, 110, 26, 0, 0, 7); ctx.fill();
 
     const a = B.anim;
-    /* windup warning above enemy */
-    if (a.windup > 0) {
-      a.windup--;
-      if (a.windup % 20 < 12) {
-        ctx.font = "bold 34px sans-serif";
-        ctx.fillText("⚠️", ENEMY_POS.x + 50, ENEMY_POS.y - 12);
-      }
-    }
-
     /* enemy */
     if (a.fallT >= 0) {
       /* robot falling apart: pieces tumble to the platform */
@@ -6429,13 +7178,14 @@ const Tutorial = (() => {
         html: MathGen.clockSVG(3, 0, 170) },
       { cap: "Long hand pointing straight UP at the 12? That means O'CLOCK! The short hand is on the 3, so it's 3 o'clock: 3:00.",
         html: `<div class="shape-row">${MathGen.clockSVG(3, 0, 150)} <span class="time-chip big">3:00</span></div>` },
-      { cap: "The long hand goes all the way around in ONE HOUR. Count the numbers by 5s: 5, 10, 15, 20... all the way to 60 minutes!",
-        html: MathGen.seqHTML([5, 10, 15, 20, 25, 30], -1) },
-      { cap: "Long hand on the 6 means 30 minutes: HALF PAST. The short hand is halfway between 3 and 4. Use the number it just PASSED: 3:30!",
+      { cap: "Long hand pointing straight DOWN at the 6? That's 30 minutes: HALF PAST! The short hand is halfway between 3 and 4. Use the number it just PASSED: 3:30!",
         html: `<div class="shape-row">${MathGen.clockSVG(3, 30, 150)} <span class="time-chip big">3:30</span></div>` },
-      { cap: "Long hand on the 3 means 15 minutes (5, 10, 15). This clock says 7:15!",
-        html: `<div class="shape-row">${MathGen.clockSVG(7, 15, 150)} <span class="time-chip big">7:15</span></div>` },
-      { cap: "THE TRICK: find the SHORT hand first for the hour. Then count the LONG hand by 5s for the minutes. ⭐", big: "🕐 hour ➜ minutes" },
+      { cap: "THE TRICK: find the SHORT hand first for the hour. Then look at the LONG hand: up at the 12 is :00, down at the 6 is :30. ⭐", big: "🕐 hour ➜ :00 or :30" },
+      { cap: "Every time happens TWICE a day! AM is from midnight to noon: the night and the MORNING. Wake up at 7:00 AM! 🌅",
+        html: `<div class="shape-row"><span class="time-chip big">⏰ 7:00 AM</span><span class="time-chip big">🥣 7:30 AM</span></div>` },
+      { cap: "PM is from noon to midnight: the AFTERNOON and the EVENING. 12:00 in the middle of the day is NOON, so lunch is PM. Dinner is PM too!",
+        html: `<div class="shape-row"><span class="time-chip big">🥪 12:00 PM</span><span class="time-chip big">🍝 6:00 PM</span></div>` },
+      { cap: "THE AM/PM TRICK: ask yourself, is it MORNING (AM) or AFTER LUNCH (PM)? Bedtime at 8:00 is PM. Breakfast at 8:00 is AM! ⭐", big: "🌅 AM  ☀️  PM 🌙" },
     ],
     eqmaster: [
       { cap: "FACT FAMILIES! The same 3 numbers make 4 true equations.", html: eqs(["3 + 5 = 8", "5 + 3 = 8", "8 − 3 = 5", "8 − 5 = 3"]) },
@@ -6466,6 +7216,7 @@ const Tutorial = (() => {
 
   function startLesson() {
     clearTimers();
+    hideExplain(); retry = null;
     mode = "lesson"; stepIdx = 0;
     $("tut-practice").style.display = "none";
     $("tut-lesson-controls").style.display = "";
@@ -6588,6 +7339,7 @@ const Tutorial = (() => {
   /* ---------- badge challenge / free practice ---------- */
   function startChallenge() {
     clearTimers();
+    hideExplain(); retry = null;
     mode = earned() ? "free" : "challenge";
     correct = 0;
     $("tut-lesson-controls").style.display = "none";
@@ -6634,10 +7386,13 @@ const Tutorial = (() => {
     $("tut-answer").textContent = input ? (eq ? fmtEq(input) : input) : " ";
   }
 
+  let retry = null;   /* after a miss, the next problem is this same type */
   function newProblem() {
     if (mode === "done") return;
     const g = Main.getGame();
-    problem = MathGen.gen(st.skills, 1, g.name || "Hero", "the practice-bot");
+    problem = retry ? MathGen.again(retry, g.name || "Hero", "the practice-bot")
+                    : MathGen.gen(st.skills, 1, g.name || "Hero", "the practice-bot");
+    retry = null;
     $("tut-progress").textContent = progressText();
     $("tut-problem").textContent = problem.story;
     $("tut-display").innerHTML = problem.display || "";
@@ -6734,12 +7489,31 @@ const Tutorial = (() => {
       if (mode === "challenge" && correct >= BADGE_CHALLENGE_GOAL) timers.push(setTimeout(earnBadge, 1100));
       else timers.push(setTimeout(newProblem, 1400));
     } else {
-      /* no penalty here: show the answer and a tip, then a fresh problem */
+      /* no hearts here: show the answer, watch how it works, then one just like it */
       Sound.play("wrong");
       showCorrect();
-      feedback(`Not quite! It was ${problem.reveal}.  💡 ${problem.hint}  (Try a new one!)`, "var(--yellow)");
-      timers.push(setTimeout(newProblem, 4500));
+      feedback(`Not quite! It was ${problem.reveal}. Let's see how it works!`, "var(--yellow)");
+      retry = problem;
+      timers.push(setTimeout(() => explainMiss(retry), 1700));
     }
+  }
+  function explainMiss(p) {
+    if (mode === "done" || !p) return;
+    $("tut-work").style.display = "none";
+    const panel = $("tut-explain");
+    panel.style.display = "";
+    Explain.play(panel, p, () => {
+      panel.style.display = "none";
+      panel.innerHTML = "";
+      $("tut-work").style.display = "";
+      newProblem();
+    }, "🎯 Try one just like it!");
+  }
+  function hideExplain() {
+    Explain.stop();
+    $("tut-explain").style.display = "none";
+    $("tut-explain").innerHTML = "";
+    $("tut-work").style.display = "";
   }
   function showCorrect() {
     const p = problem;
@@ -6788,6 +7562,7 @@ const Tutorial = (() => {
     $("btn-tut-replay").onclick = () => { Sound.play("click"); startLesson(); };
     $("btn-tut-exit").onclick = () => {
       clearTimers();
+      hideExplain(); retry = null;
       Sound.play("click");
       if (mode === "free" && stars > 0) Main.toast("Great practicing! You earned " + stars + " practice star" + (stars > 1 ? "s" : "") + "! ⭐", 4000);
       if (mode === "challenge" && correct > 0) Main.toast("Come back any time to finish the " + st.name + " badge!", 4000);
